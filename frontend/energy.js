@@ -4,7 +4,7 @@ const Energy = (() => {
   const factors = { low: 1.4, moderate: 1.6, high: 1.8, veryHigh: 2 };
   function estimate(age, sex, height, weight, activity) {
     if (![age, height, weight].every(n => Number.isFinite(n) && n > 0) ||
-        age < 18 || !Object.hasOwn(factors, activity) || !['male', 'female'].includes(sex)) {
+        age < 18 || !Object.prototype.hasOwnProperty.call(factors, activity) || !['male', 'female'].includes(sex)) {
       throw new Error('Check your details and select your usual activity. For adults aged 18+ only.');
     }
     const bmr = 10 * weight + 6.25 * height - 5 * age + (sex === 'male' ? 5 : -161);
@@ -44,7 +44,7 @@ const Energy = (() => {
     }
     const dates = [...daily.keys()].sort();
     if (dates.length < 10) return null;
-    const start = dates.at(-10), end = dates.at(-1);
+    const start = dates[dates.length - 10], end = dates[dates.length - 1];
     const days = (Date.parse(end) - Date.parse(start)) / 86400000;
     if (days > 28) return null;
     const mean = date => daily.get(date).sum / daily.get(date).count;

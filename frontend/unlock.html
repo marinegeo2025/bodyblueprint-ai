@@ -1,204 +1,89 @@
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Unlock | BodyBlueprint AI</title>
-  <meta name="description" content="Unlock unlimited access to the latest AI powered aesthetic health and fitness coaching. No accounts. No tracking. 100% private." />
-
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Metrics | BodyBlueprint AI</title>
-    <meta name="description" content="Track your weight daily, visualize trends, and get instant AI-powered feedback with BodyBlueprint AI." />
-
-  <script defer src="/_vercel/insights/script.js"></script>
-
-<!-- ✅ ADD THIS Font Awesome link here too -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-  />
-    <!-- Link to your updated Modern Biohacker CSS -->
-    <link rel="stylesheet" href="styles.css" />
-
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Luxon & Chart.js time adapter -->
-    <script src="https://cdn.jsdelivr.net/npm/luxon@3"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1"></script>
-
-    <style>
-      /* Chart Container for Responsive Layout */
-      .chart-container {
-        position: relative;
-        width: 100%;
-        max-width: 800px; /* Adjust as needed */
-        margin: 0 auto; /* Center the chart */
-        height: 400px; /* Chart height */
-      }
-
-      /* Make the table more streamlined */
-      #weightTable {
-        margin: 1em auto;
-        width: 100%;
-        max-width: 600px;
-        border-collapse: collapse;
-      }
-      #weightTable th,
-      #weightTable td {
-        border: 1px solid #ccc;
-        padding: 0.5em;
-        text-align: center;
-      }
-      #weightTable thead {
-        background: #f2f2f2;
-      }
-      .delete-btn {
-        background-color: #dc3545; /* a red tone */
-        color: #fff;
-        border: none;
-        padding: 4px 8px;
-        border-radius: 3px;
-        cursor: pointer;
-      }
-      .delete-btn:hover {
-        background-color: #b02a37;
-      }
-      .reset-btn {
-        float: right;
-        margin-bottom: 1em;
-      }
-    </style>
-  </head>
-
-  <body>
-
-
-  <!-- ✅ ADD THIS Font Awesome link -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-  />
-
-  <!-- Your site styles -->
-  <link rel="stylesheet" href="styles.css" />
-    <style>
-      .unlock-container {
-        max-width: 500px;
-        margin: 50px auto;
-        text-align: center;
-      }
-      input,
-      button {
-        margin-top: 1em;
-        padding: 10px;
-        font-size: 1rem;
-        width: 100%;
-      }
-      .fade-in {
-        animation: fadeInAnimation ease 2s;
-        animation-iteration-count: 1;
-        animation-fill-mode: forwards;
-      }
-      @keyframes fadeInAnimation {
-        0% {
-          opacity: 0;
-        }
-        100% {
-          opacity: 1;
-        }
-      }
-    </style>
-  </head>
-
-  <body>
-    <nav>
-      <ul>
-         <li>
-          <a href="index.html"><i class="fas fa-home"></i> Home</a>
-        </li>
-        <li>
-          <a href="bmr.html"><i class="fas fa-bolt"></i> Blueprint</a>
-        </li>
-        <li>
-          <a href="weight.html"><i class="fas fa-chart-line"></i> Metrics</a>
-        </li>
-        <li>
-          <a href="meals.html"><i class="fas fa-utensils"></i> Fuel</a>
-        </li>
-        <li>
-          <a href="chat.html"><i class="fas fa-user"></i> AI Trainer</a>
-        </li>
-        <li>
-          <a href="unlock.html"><i class="fas fa-lock-open"></i> Unlock</a>
-        </li>
-      </ul>
-    </nav>
-
-    <main class="unlock-container">
-      <h1>Unlock Full Access</h1>
-      <p>Enter your unlock code below to activate unlimited AI features.</p>
-
-      <input type="text" id="unlockCode" placeholder="Enter unlock code" />
-      <button class="button-blue" id="unlockButton">Unlock!</button>
-
-      <p id="unlockMessage" style="margin-top: 1em"></p>
-
-      <!-- 🚀 Buy Unlock Button -->
-      <!-- 🚀 Buy Unlock Button -->
-      <div style="margin-top: 1em; text-align: center">
-        <a
-          href="https://store.daisyscoldwatersurfteam.com/products/bodyblueprintai-life-lifetime-subscription"
-          target="_blank"
-          id="buyUnlockButton"
-          class="button-blue"
-          style="padding: 12px 24px; font-size: 1rem; display: inline-block"
-        >
-          💎 Buy Unlock Code (£25)
-        </a>
-<p style="margin-top: 0.5em; font-size: 0.9rem; color: #777;">
-  After purchase, your unlock code will be sent by email.
-</p>
-      </div>
-    </main>
-
-    <footer class="footer-note">
-      <p>&copy; 2025 BodyBlueprint AI</p>
-    </footer>
-
-    <script>
-      document
-        .getElementById("unlockButton")
-        .addEventListener("click", function () {
-          const code = document.getElementById("unlockCode").value.trim();
-          unlockPro(code);
-        });
-
-      function unlockPro(code) {
+<html lang="en-GB">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <title>Lifetime access | BodyBlueprint AI</title>
+ <meta name="theme-color" content="#ffffff">
+ <link rel="icon" href="mark.svg" type="image/svg+xml">
+ <link rel="apple-touch-icon" href="icon-small.png">
+ <link rel="manifest" href="manifest.json">
+ <link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
+ <link rel="stylesheet" href="styles.css">
+ <script src="app.js"></script>
+ 
+<script defer src="/_vercel/insights/script.js"></script><meta name="robots" content="noindex">
+</head>
+<body class="app">
+ <header class="sitehead"><div class="wrap top"><a class="brand" href="index.html"><img width="37" height="37" src="mark.svg" alt="">BodyBlueprint<b>AI</b></a>
+   <nav class="navline" aria-label="App"><a href="today.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 9 12 2l9 7v12h-6v-8H9v8H3Z"/></svg>Today</a><a href="weight.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>Weight</a><a href="meals.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v5a4 4 0 0 0 8 0V3M7 3v18m13 0V3c-3 0-5 6-5 11h5"/></svg>Meals</a><a href="chat.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 18l-2 4 6-2h7a6 6 0 0 0 6-6V9a6 6 0 0 0-6-6H8a6 6 0 0 0-6 6v4q0 3 3 5ZM7 10h10M7 14h6"/></svg>Coach</a><a href="bmr.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12h.01"/></svg>Plan</a></nav><a class="usage" data-usage href="unlock.html">Access</a>
+ </div></header>
+ <main>
+<style>
+.lifetime{background:#0b1c3c;color:#fff;border:0}
+.lifetime p{color:#dfe8ff}
+.lifetime .price{font-size:52px;letter-spacing:-.065em;line-height:1}
+.lifetime .price small{font-size:16px;letter-spacing:0;font-weight:400}
+.lifetime li{display:flex;gap:10px;align-items:center}
+.lifetime .ico{color:#a0ffdf}
+.lifetime ul{margin:0;list-style:none;padding:0;display:grid;gap:12px}
+.lifetime .btn .ico{color:white}
+#activate{scroll-margin-top:24px}
+#unlockMessage:empty{display:none}
+</style>
+<div class="stack">
+ <div class="pagehead" data-free>
+  <div class="eyebrow"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M12 2c1 7 3 9 10 10-7 1-9 3-10 10-1-7-3-9-10-10 7-1 9-3 10-10Z"/></svg> Full access</div>
+  <h1>Lifetime AI coaching</h1>
+  <p>Your plan and weight tracker stay free. Lifetime access removes the 50-use limit on AI tools in this browser.</p>
+  <a href="#activate" class="link">Already have a code?</a>
+ </div>
+ <section class="panel stack lifetime" data-free>
+  <h2 class="price">£25 <small>one payment</small></h2>
+  <ul>
+   <li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> Unlimited meal analysis</li>
+   <li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> Unlimited questions for AL, your AI coach</li>
+   <li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> No monthly subscription</li>
+  </ul>
+  <a class="btn" id="buyUnlockButton" href="mailto:barnardalex@gmail.com?subject=BodyBlueprint%20AI%20lifetime%20access&amp;body=Hi%20AL%2C%0A%0AI%27m%20interested%20in%20%C2%A325%20lifetime%20access%20to%20BodyBlueprint%20AI.%20Please%20send%20me%20the%20next%20steps.%0A%0AThanks">Enquire about lifetime access <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+  <p class="small">Opens your email app. No payment is taken here. Email barnardalex@gmail.com for purchase and activation instructions.</p>
+ </section>
+ <form class="panel stack" id="activate" data-free>
+  <h2>Activate your code</h2>
+  <label>Access code<input type="text" id="unlockCode" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="Paste your code"></label>
+  <button class="btn secondary" type="submit" id="unlockButton">Activate on this browser</button>
+  <p class="small">Keep your code. Clearing browser data or changing devices can remove access and your saved records.</p>
+ </form>
+ <p id="unlockMessage" role="status" class="danger"></p>
+ <div class="panel stack" data-paid hidden><div class="eyebrow"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> Activated</div><h2>Full access is active</h2><p>Use meal analysis and ask AL as often as you like in this browser.</p></div>
+ <a class="btn ghost" href="today.html">Return to Today <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div>
+<script>
+ document.getElementById('activate').addEventListener('submit', event => {
+   event.preventDefault();
+   unlockPro(document.getElementById('unlockCode').value.trim());
+   if(!BB.unlocked()) {
+     document.getElementById('unlockMessage').textContent = 'That code didn’t match. Check the characters in your email and try again.';
+     document.getElementById('unlockCode').focus();
+     return;
+   }
+   BB.refresh();
+   window.scrollTo(0,0);
+ });
+ function unlockPro(code) {
         const validCodes = ["BLUEPRINT25", "AIUNLOCK25", "BBPRO25", "SYKC"]; // ✅ You control these
-
-        if (validCodes.includes(code)) {
-          const deviceId = crypto.randomUUID();
-          localStorage.setItem("proUnlocked", "true");
-          localStorage.setItem("deviceId", deviceId);
-
-          console.log("🎯 A new user just unlocked BodyBlueprint AI!");
-
-          document.getElementById("unlockMessage").innerText =
-            "✅ Success! You have unlocked full access!";
-          document.getElementById("unlockMessage").style.color = "green";
-        }
-      }
-      // --- Hide Buy Button if Already Unlocked ---
-      document.addEventListener("DOMContentLoaded", function () {
-        const unlocked = localStorage.getItem("proUnlocked") === "true";
-        const buyButton = document.getElementById("buyUnlockButton");
-
-        if (unlocked && buyButton) {
-          buyButton.style.display = "none"; // 🎯 Hide the button if unlocked
-        }
-      });
-    </script>
-  </body>
+   if (!validCodes.includes(code)) return;
+   if (crypto.randomUUID) localStorage.setItem('deviceId',crypto.randomUUID());
+   localStorage.setItem('proUnlocked','true');
+ }
+</script>
+ </main>
+ <footer class="wrap foot"><a class="brand" href="index.html"><img width="37" height="37" src="mark.svg" alt="">BodyBlueprint<b>AI</b></a>
+   <a href="index.html#how">Guide</a>
+   <a href="unlock.html">Access</a>
+   <a href="privacy.html">Privacy</a>
+   <a href="termsofservice.html">Terms</a>
+   <a href="https://docs.google.com/forms/d/e/1FAIpQLScWuioifFeZLgrZAhup2jRxz8hgREb0_buCOH1Fh7PmnteKOA/viewform" target="_blank" rel="noopener noreferrer">Feedback</a>
+ </footer>
+</body>
 </html>
