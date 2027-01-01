@@ -1,473 +1,159 @@
-/* ---------------------------------------------------
-   Modern Biohacker / BodyBlueprint AI Updated Styles
-   ---------------------------------------------------*/
-
-/* ----------------- Basic Global Styling ----------------- */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@font-face{font-family:DM;src:url(400Regular.woff) format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:DM;src:url(700Bold.woff) format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:DM;src:url(700Bold_Italic.woff) format('woff');font-weight:700;font-style:italic;font-display:swap}
+:root{--jade:#00765e;--blue:var(--jade);--iris:#6741c9;--lilac:#f0ebff;--ink:#102d29;--muted:#48615b;--pale:#e2f4ee;--line:#d9e6df;--green:#087364;--bg:#f4f8f5}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.52 DM,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body.landing{background:white}
+a{color:inherit;text-decoration:none}
+a,button,input,select,textarea,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+button,summary,select{cursor:pointer}
+button{background:none;padding:0;border:none;font-weight:700}
+:focus-visible{outline:3px solid #8363ed;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,strong,b,.btn{font-weight:700}
+h1,h2,h3{line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,44px);letter-spacing:-.055em}
+h2{font-size:23px;letter-spacing:-.035em}
+h3{font-size:18px;letter-spacing:-.025em}
+p{color:var(--muted)}
+p a,.link{color:#5735ac;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+svg,img{display:block;max-width:100%}
+svg.ico{width:21px;height:21px;flex:none;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:50px;background:var(--blue);color:#fff;border:1px solid transparent;border-radius:14px;padding:13px 20px;line-height:1.28;transition:background .16s,transform .16s;text-decoration:none}
+.btn:hover{background:#005d4b}
+.btn:active{transform:scale(.98)}
+.btn.secondary{background:var(--pale);color:#005c4a}
+.btn.ghost{background:#fff;border-color:var(--line);color:var(--ink)}
+.btn.ghost:hover,.btn.secondary:hover{background:#ccece2}
+.btn:disabled{opacity:.6;cursor:wait}
+.full{width:100%}
+.small{font-size:.95rem}
+.muted{color:var(--muted)}
+.danger{color:#ac293f}
+.eyebrow{text-transform:uppercase;font-size:14px;letter-spacing:.13em;font-weight:700;color:#6741c9;display:flex;align-items:center;gap:9px}
+.pagehead{display:grid;gap:10px;padding:5px 0 6px}
+.stack{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.panel{background:#fff;border-radius:22px;padding:clamp(18px,4vw,30px);border:1px solid var(--line);box-shadow:0 3px 10px #25386004;min-width:0}
+label,legend{display:block;font-weight:700;font-size:15px}
+input,select,textarea{display:block;font-weight:400;font-size:16px;width:100%;min-width:0;max-width:100%;border:1px solid #acc3b9;background:#fff;border-radius:12px;min-height:50px;padding:12px}
+label input,label select,label textarea{margin-top:7px}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+input[type=date]{appearance:none;-webkit-appearance:none}
+textarea{resize:vertical}
+input::placeholder,textarea::placeholder{color:#5d706c}
+.wrap{max-width:1232px;width:92%;margin:0 auto}
+.sitehead{background:#fff;position:relative;z-index:4;border-bottom:1px solid #e4ece8}
+.top{height:80px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{display:inline-flex;align-items:center;font-size:23px;letter-spacing:-1.2px;font-weight:700;white-space:nowrap}
+.brand img{width:37px;height:37px;margin-right:9px}
+.brand b{color:var(--iris);margin-left:3px}
+.links,.actions,.navline,.foot{display:flex;align-items:center;gap:32px}
+.links,.navline{font-size:15px;font-weight:700}
+.links a:hover,.foot a:hover,.navline a:hover{color:var(--blue)}
+.actions{gap:10px}
+.actions .btn{min-height:44px;font-size:15px;padding:10px 19px;border-radius:40px;gap:8px}
+.actions .ico{width:18px;height:18px}
+#menuButton{width:44px;height:44px;display:none;align-items:center;justify-content:center}
+#menu{position:absolute;top:100%;left:0;right:0;background:white;padding:12px 5% 18px;border-top:1px solid var(--line);box-shadow:0 14px 28px #102d2916}
+#menu a{display:flex;align-items:center;gap:12px;min-height:48px;font-weight:700}
+.foot{border-top:1px solid var(--line);padding:28px 0;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
+.foot .brand{font-size:18px;color:var(--ink);margin-right:auto}
+.foot img{width:28px;height:28px}
+.app main,.legal main{max-width:740px;width:calc(100% - 36px);margin:32px auto 54px}
+.app main>*+*{margin-top:18px}
+.app main.stack>*{margin-top:0}
+.app .top{height:74px}
+.navline{gap:6px}
+.navline a{padding:11px 14px;border-radius:12px;display:flex;align-items:center;gap:6px}
+.navline a[aria-current]{color:var(--blue);background:var(--pale)}
+.top .usage{font-size:13px;font-weight:700;color:#5638a6;background:var(--lilac);border-radius:30px;padding:10px 14px;text-align:center}
+.legal main{overflow-wrap:anywhere}
+.legal main>*+*{margin-top:14px}
+.legal main h2{margin-top:32px}
+.legal main a{color:var(--blue);text-decoration:underline}
+@media(max-width:990px){
+ .app{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ .navline{position:fixed;bottom:0;left:0;right:0;justify-content:space-evenly;background:#fffffffa;border-top:1px solid var(--line);padding:7px 2px calc(7px + env(safe-area-inset-bottom));gap:0;box-shadow:0 -6px 22px #13234908}
+ .navline a{flex-direction:column;gap:3px;font-size:14px;padding:6px 2px;width:19%;max-width:110px}
+ .app .top,.top{height:66px}
+ .links{display:none}
+ #menuButton{display:flex}
+ .app main,.legal main{margin:21px auto 38px}
+ .brand{font-size:20px}
+ .brand img{width:32px;height:32px;margin-right:6px}
+ .top{gap:6px}
+}
+@media(max-width:600px){
+ .wrap{width:calc(100% - 36px)}
+ .actions{gap:4px;margin-right:-8px}
+ .actions .btn{font-size:13px;padding:9px 13px;gap:4px;min-height:42px}
+ .actions .ico{width:16px;height:16px}
+ .brand{font-size:18px;letter-spacing:-1px}
+ .brand b{margin-left:2px}
+ .brand img{width:30px;height:30px}
+ .top .usage{font-size:14px;padding:12px 10px}
+ .foot{gap:16px;font-size:13px}
+ .foot .brand{width:100%}
+ .app .foot{padding-top:16px}
+ .app .foot .brand{display:none}
+ .panel{border-radius:18px}
+}
+@media(max-width:370px){
+ .actions .btn .ico{display:none}
+ .actions .btn,.top .usage{padding:10px 8px}
+ .brand{font-size:16px}
+ .brand img{width:26px;height:26px}
+ .top .usage{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Spacing fallback for older embedded browsers without flex gaps. */
+@supports not (aspect-ratio: 1 / 1) {
+ .links a+a,.trust span+span{margin-left:22px}
+ .eyebrow .ico,.trust .ico,.offers li .ico,.lifetime li .ico,.navline .ico{margin-right:6px}
+ .btn .ico{margin-left:10px}
+ .choice span,.daylink span,.steps span{margin-right:10px}
+ .daylink span,.choice span{margin-left:12px}
+ .foot a{margin-right:14px}
+ @media(max-width:990px){.navline .ico{margin-right:0}}
+ @media(max-width:800px){.scene,.demo,.offers article+article{margin-top:24px}}
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background-color: #f4f4f4;
-  color: #333333;
-  text-align: center; /* So main content is centered text by default */
+html{scroll-padding-bottom:104px}
+body{font-size:1rem;overflow-wrap:break-word}
+.top,.app .top{min-height:74px;height:auto;flex-wrap:wrap;padding:12px 0;row-gap:8px}
+.app .top .usage{font-size:.9rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:9px 14px}
+.app main button:not(.btn),.app main .link{min-height:44px}
+.app main a.link{display:inline-flex;align-items:center}
+.app main p a.link{min-height:0;display:inline}
+.app .foot a{padding:10px 0}
+@media(max-width:1080px) and (min-width:991px){
+ .navline a{padding:11px 8px}
+ .top{gap:8px}
 }
-
-/* ----------------- Navigation Styles ----------------- */
-nav ul {
-  list-style-type: none;
-  padding: 10px 0; /* 🎯 top and bottom padding */
-  background: #37474f;
-  width: 100%;
-  text-align: center;
-  margin: 0; /* 🎯 remove default browser margin */
+@media(max-width:990px){
+ .top,.app .top{min-height:66px;padding:10px 0}
+ .app .navline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 6px calc(6px + env(safe-area-inset-bottom));gap:2px}
+ .navline a{font-size:clamp(13px,.88rem,17px);width:100%;max-width:none;overflow-wrap:anywhere;line-height:1.2;text-align:center;min-height:50px}
+ .app{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 }
-
-nav ul li {
-  display: inline-block; /* 🎯 change from 'inline' to 'inline-block' */
-  margin: 0 15px; /* 🎯 more margin = easier to tap */
-  padding: 10px 5px; /* 🎯 padding around the links for tapability */
+@media(max-width:460px){
+ .app .top .usage{font-size:.875rem;padding:8px 10px}
+ .top .brand, .actions, .usage{max-width:100%}
+ .app .top{row-gap:6px}
+ .actions{margin-left:auto}
+ .top>.brand{font-size:clamp(16px,4.8vw,20px)}
+ .top .brand img{width:28px;height:28px}
+ .row{flex-wrap:wrap}
+ .btn{overflow-wrap:anywhere;min-width:0}
 }
-
-nav ul li a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
-  color: white;
-  text-decoration: none;
-  font-size: 18px;
-  font-weight: normal; /* 🔥 Reset to normal */
-  font-family: sans-serif; /* 🔥 Go back to clean default */
+@media(max-width:349px){
+ .top .brand{font-size:16px}
+ .app .top .usage{padding:6px 9px;font-size:.83rem}
+ .navline a{font-size:13px}
 }
-
-nav ul li a:hover {
-  text-decoration: underline;
-}
-/* 🎯 Base Icon Style */
-nav ul li a i {
-  color: #2196f3; /* Blue icon */
-  font-size: 1.2rem; /* Icon size */
-  transition: transform 0.5s ease, color 0.3s ease; /* Smooth transform and color change */
-}
-
-/* 🎯 On Hover, Bounce + Color Change */
-nav ul li a:hover i {
-  animation: bounceIcon 0.6s ease;
-  color: #42F59E; /* Neon green on hover (you can change if you want) */
-}
-
-/* 🎯 Keyframes for Bounce Animation */
-@keyframes bounceIcon {
-  0%   { transform: scale(1) translateY(0); }
-  30%  { transform: scale(1.2) translateY(-6px); }
-  50%  { transform: scale(0.9) translateY(0px); }
-  70%  { transform: scale(1.05) translateY(-3px); }
-  100% { transform: scale(1) translateY(0); }
-}
-
-.button-blue {
-  background-color: #2196f3; /* bright blue */
-  color: #ffffff;
-  padding: 10px 15px;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background 0.3s ease;
-}
-.button-blue:hover {
-  background-color: #1976d2; /* darker blue on hover */
-}
-
-/* --------------- Hero Section --------------- */
-.hero {
-  position: relative;
-  color: #ffffff;
-  padding: 3em 1em;
-  text-align: center;
-
-  /* 🔥 Presentation swirl background */
-  background-image: url("bg-swirl.png");
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  
-  /* Slight softness */
-  overflow: hidden;
-}
-
-/* 🎯 Dark overlay for legibility */
-.hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(10, 12, 18, 0.35); /* controls contrast */
-  backdrop-filter: blur(1px); /* subtle premium feel */
-  z-index: 0;
-}
-
-/* Ensure content sits above overlay */
-.hero > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Title in Hero */
-.hero h1 {
-  font-size: 3rem;
-  margin-bottom: 0.5em;
-  font-weight: 700;
-}
-
-/* Hero paragraph */
-.hero p {
-  max-width: 650px;
-  margin: 0.5em auto 1.5em auto;
-  font-size: 1.1rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-/* CTA Button */
-.hero .cta-button {
-  display: inline-block;
-  background-color: #2196f3;
-  color: #ffffff;
-  padding: 1em 2.2em;
-  border-radius: 8px;
-  font-weight: 700;
-  text-decoration: none;
-  transition: background 0.3s ease, transform 0.2s ease;
-}
-
-/* Hover animation stays */
-.hero .cta-button:hover {
-  background-color: #1976d2;
-  animation: bounce 0.8s ease;
-}
-
-/* Bounce animation */
-@keyframes bounce {
-  0% { transform: scale(1); }
-  30% { transform: scale(1.08); }
-  50% { transform: scale(0.96); }
-  70% { transform: scale(1.04); }
-  100% { transform: scale(1); }
-}
-
-/* Title Highlight (logo pill) */
-.highlighted-title {
-  font-size: 2rem;
-  font-weight: bold;
-  color: #2196f3;
-  background: rgba(255, 255, 255, 0.95);
-  padding: 0.25em 0.6em;
-  border-radius: 10px;
-  display: inline-block;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
-}
-
-/* Smaller hero section for internal pages */
-.small-hero {
-  position: relative;
-  background-image: url("/assets/bg-swirl.png");
-  background-size: cover;
-  background-position: center;
-  color: #ffffff;
-  padding: 1.5em 1em 1em 1em;
-  text-align: center;
-  margin-bottom: 2em;
-}
-
-.small-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(15, 18, 25, 0.7);
-  z-index: 0;
-}
-
-.small-hero > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* ✨ Animation Class */
-.title-animate {
-  animation: popFadeIn 1s ease forwards;
-}
-
-@keyframes popFadeIn {
-  0% {
-    opacity: 0;
-    transform: scale(0.8);
-  }
-  60% {
-    opacity: 1;
-    transform: scale(1.1);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-/* --------------- Main Container --------------- */
-main {
-  margin: 0 auto;
-  max-width: 900px;
-  padding: 1em;
-}
-
-/* --------------- Features Section --------------- */
-.features {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 1.5em;
-  margin: 3em 0;
-}
-.features .feature {
-  display: block;
-  background: #fff;
-  border-radius: 6px;
-  padding: 1.5em;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  text-align: center;
-  text-decoration: none;
-  color: inherit;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
-}
-.features .feature:hover {
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-  transform: translateY(-2px);
-}
-.feature h3 {
-  margin-bottom: 0.5em;
-  font-size: 1.2rem;
-}
-.feature p {
-  font-size: 0.95rem;
-  line-height: 1.4;
-}
-.feature i {
-  color: #2196f3;
-  margin-right: 0.3em;
-}
-#installFeatureBox {
-  background: #f0f8ff;
-  border: 2px dashed #0d0d0d;
-}
-
-/* --- Progress Bar Container --- */
-.progress-bar-container {
-  background-color: #e0e0e0; /* Light gray background */
-  height: 20px;
-  width: 100%;
-  border-radius: 10px;
-  overflow: hidden;
-  margin: 1em 0;
-}
-
-/* --- Progress Bar --- */
-.progress-bar {
-  height: 100%;
-  width: 0%;
-  background-color: #42F59E; /* Default color (your calorie bar is green) */
-  transition: width 0.5s ease;
-  border-radius: 10px;
-}
-
-/* --------------- Feedback Form Section --------------- */
-
-.feedback-form {
-  max-width: 600px;
-  margin: 4em auto;
-  padding: 2.5em;
-  border-radius: 14px;
-  background-color: #ffffff;
-  text-align: center;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
-  border: 1px solid #eee;
-}
-
-/* Title */
-.feedback-form h2 {
-  margin-bottom: 0.3em;
-  font-size: 1.6em;
-  font-weight: 700;
-}
-
-/* Description text */
-.feedback-form p {
-  color: #555;
-  font-size: 0.95em;
-  line-height: 1.5;
-  margin-bottom: 1.8em;
-}
-
-/* Labels (centered but aligned correctly above boxes) */
-.feedback-form label {
-  display: block;
-  text-align: left;
-  font-weight: 600;
-  margin: 1.2em 0 0.4em;
-  color: #333;
-}
-
-/* Inputs + textarea (Reddit-style modern look) */
-.feedback-form input,
-.feedback-form textarea {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  font-size: 1em;
-  background: #f6f7f8;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.04);
-  transition: border-color 0.15s ease, box-shadow 0.2s ease;
-}
-
-/* Hover state */
-.feedback-form input:hover,
-.feedback-form textarea:hover {
-  border-color: #b3b3b3;
-}
-
-/* Focus state */
-.feedback-form input:focus,
-.feedback-form textarea:focus {
-  border-color: #0079d3;
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(0,121,211,0.25);
-}
-
-/* Modern Submit Button */
-.feedback-form .cta-button {
-  background: #0079d3;
-  color: white;
-  border: none;
-  padding: 12px 22px;
-  margin-top: 1.2em;
-  font-size: 1.05em;
-  font-weight: 600;
-  border-radius: 8px;
-  cursor: pointer;
-  width: auto;
-  display: inline-block;
-  box-shadow: 0 3px 6px rgba(0,0,0,0.08);
-  transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.2s ease;
-}
-
-.feedback-form .cta-button:hover {
-  background: #005ea3;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
-}
-
-.feedback-form .cta-button:active {
-  transform: scale(0.97);
-}
-/* --------------- Privacy Section --------------- */
-.privacy {
-  background: #fff;
-  padding: 1.5em;
-  border-radius: 6px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  margin-top: 2em;
-}
-.privacy h4 {
-  margin-bottom: 0.5em;
-  font-size: 1.25rem;
-  font-weight: 700;
-}
-.privacy p {
-  font-size: 0.9rem;
-  line-height: 1.6;
-  margin-bottom: 1em;
-}
-.privacy i {
-  color: #2196f3;
-  margin-right: 0.3em;
-}
-
-/* --------------- Footer Note --------------- */
-.footer-note {
-  font-size: 0.8rem;
-  color: #777;
-  margin-top: 2em;
-  text-align: center;
-}
-.footer-note a {
-  color: inherit;
-  text-decoration: none;
-}
-.footer-note a:hover {
-  text-decoration: underline;
-}
-
-/* --------------- Additional / Optional Styles --------------- */
-/* If you have reset-btn, delete-btn, etc., you can keep them from your previous code. */
-/* -------------------------------------------------------
-   Reddit-Style Modern Input Boxes (Safe Global Upgrade)
-   -------------------------------------------------------*/
-
-input[type="text"],
-input[type="number"],
-input[type="email"],
-input[type="date"],
-input[type="password"],
-textarea,
-select {
-  width: 100%;
-  max-width: 380px;
-  padding: 12px;
-  font-size: 15px;
-  border: 1px solid #d3d3d3;
-  border-radius: 8px;
-  background: #f6f7f8;
-  box-shadow: inset 0 1px 2px rgba(0,0,0,0.05);
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-/* Hover */
-input:hover,
-textarea:hover,
-select:hover {
-  border-color: #b3b3b3;
-}
-
-/* Focus */
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: #0079d3;
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(0,121,211,0.25);
-}
-/* -------------------------------
-   Fix Feedback Form Label Spacing
-   ------------------------------- */
-.feedback-form label {
-  display: block;
-  text-align: center;
-  width: 100%;
-  margin-bottom: 6px;
-  margin-top: 12px;
-  font-weight: 600;
-}
-
-/* Optional: align textarea and input perfectly */
-.feedback-form input,
-.feedback-form textarea {
-  margin-top: 4px !important;
-}
-/* Labels remain unchanged */
-
-/* New Feedback Card - thx to mentor Neil! */
-.feedback-card {
-  border: 2px solid #2196f3;
-  background: #f8fbff;
-}
+@media(min-width:991px){.app .top{justify-content:space-around}}

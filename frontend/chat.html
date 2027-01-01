@@ -1,238 +1,80 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI Trainer | BodyBlueprint AI</title>
-    <meta name="description" content="Ask your AI fitness coach anything—from workouts to mindset and supplements. Based on the latest science your personal AI coach AL is with you on your journey to aesthetic physical health." />
-     
-<!-- ✅ ADD THIS Font Awesome link here too -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-  />
-    <!-- Use your updated Modern Biohacker stylesheet here -->
-    <link rel="stylesheet" href="styles.css" />
-
-    <!-- Optional inline chat page styling -->
-    <style>
-      /* Minimal styling for the chat page that complements 'styles.css' */
-
-      .chat-container {
-        max-width: 600px;
-        margin: 20px auto;
-        text-align: left;
-        font-family: Arial, sans-serif;
-      }
-
-      .intro-section {
-        margin-bottom: 30px;
-      }
-
-      .intro-section h1 {
-        margin-bottom: 10px;
-      }
-
-      .intro-section p {
-        margin-bottom: 10px;
-        text-align: justify;
-      }
-
-      .input-area {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin-bottom: 20px;
-      }
-
-      .input-area textarea {
-        width: 100%;
-        min-height: 80px;
-        font-family: inherit;
-        padding: 10px;
-        resize: vertical;
-      }
-
-      .response-area {
-        position: relative;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        padding: 10px;
-        min-height: 80px;
-        background-color: #f9f9f9;
-      }
-
-      .copy-button {
-        position: absolute;
-        top: 10px;
-        right: 10px;
-        background: #eee;
-        border: 1px solid #ccc;
-        border-radius: 4px;
-        padding: 4px 8px;
-        font-size: 0.85em;
-        cursor: pointer;
-      }
-      .copy-button:hover {
-        background-color: #ddd;
-      }
-    </style>
-  </head>
-
-  <body>
-    <!-- NAVIGATION -->
-    <nav>
-      <ul>
-        <li>
-          <a href="index.html"><i class="fas fa-home"></i> Home</a>
-        </li>
-        <li>
-          <a href="bmr.html"><i class="fas fa-bolt"></i> Blueprint</a>
-        </li>
-        <li>
-          <a href="weight.html"><i class="fas fa-chart-line"></i> Metrics</a>
-        </li>
-        <li>
-          <a href="meals.html"><i class="fas fa-utensils"></i> Fuel</a>
-        </li>
-        <li>
-          <a href="chat.html"><i class="fas fa-user"></i> AI Trainer</a>
-        </li>
-        <li>
-          <a href="unlock.html"><i class="fas fa-lock-open"></i> Unlock</a>
-        </li>
-      </ul>
-    </nav>
-
-    <!-- MAIN CHAT CONTAINER -->
-    <main class="chat-container">
-      <!-- Introduction -->
-      <div class="intro-section">
-        <h1>Meet AL, Your BodyBlueprint AI Trainer</h1>
-        <p style="text-align: center; font-weight: bold">
-          A high-performance, evidence-based coach designed to accelerate your
-          body transformation.
-        </p>
-        <p>
-          Welcome! I’m <strong>AL</strong>, your personal fitness coach built on
-          cutting-edge AI. My mission is to optimize your training, dial in your
-          nutrition, and refine your supplementation based on real science—no
-          myths or quick-fix gimmicks.
-        </p>
-        <p>
-          Whether you want a new hypertrophy program, strategies for faster fat
-          loss, or guidance on macros and meal timing, I’ve got you covered.
-          I’ll translate the latest research into actionable steps aligned with
-          your lifestyle and goals.
-        </p>
-        <p>
-          Ask me anything: from crafting a personalized workout split to
-          practical tips on boosting recovery. Once I respond, you can easily
-          copy my answer using the button in the corner. Let’s unlock your full
-          potential together!
-        </p>
-      </div>
-
-      <!-- User input area -->
-      <div class="input-area">
-        <textarea
-          id="userQuestion"
-          placeholder="Ask me about workouts, macros, supplementation, etc."
-        ></textarea>
-        <button id="askButton" class="button-blue">Ask AL</button>
-      </div>
-
-      <!-- AI response area with copy button -->
-      <div class="response-area" id="responseContainer">
-        <button class="copy-button" id="copyButton">Copy</button>
-        <div id="aiResponse">Awaiting your question...</div>
-      </div>
-    </main>
-
-    <footer class="footer-note">
-      <p>&copy; 2025 BodyBlueprint AI</p>
-    </footer>
-
-    <!-- CLIENT-SIDE SCRIPT -->
-    <script>
-      const askButton = document.getElementById("askButton");
-      const userQuestion = document.getElementById("userQuestion");
-      const aiResponse = document.getElementById("aiResponse");
-      const copyButton = document.getElementById("copyButton");
-
-      // Send user's question to /api/chat
-      askButton.addEventListener("click", async () => {
-        if (!canUseApi()) return; // 🚨 ADD this check right at the top
-
-        incrementApiUsage(); // 🚨 ADD this BEFORE sending your API call
-
-        const question = userQuestion.value.trim();
-        if (!question) return;
-
-        aiResponse.textContent = "Processing your request...";
-
-        try {
-          const response = await fetch("https://bodyblueprint-ai.onrender.com/api/chat", {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ question }),
-          });
-
-          if (!response.ok) {
-            aiResponse.textContent = "Server error. Please try again.";
-            return;
-          }
-          const data = await response.json();
-          if (data.answer) {
-            aiResponse.textContent = data.answer;
-          } else {
-            aiResponse.textContent = data.error || "No answer received.";
-          }
-        } catch (err) {
-          console.error("❌ Chat request failed:", err);
-          aiResponse.textContent = "Network or server error. Please try again.";
-        }
-      });
-
-      // Copy the AI response text
-      copyButton.addEventListener("click", () => {
-        const range = document.createRange();
-        range.selectNodeContents(aiResponse);
-        const selection = window.getSelection();
-        selection.removeAllRanges();
-        selection.addRange(range);
-
-        try {
-          document.execCommand("copy");
-          alert("AI response copied to clipboard!");
-        } catch (err) {
-          console.error("Failed to copy text:", err);
-        }
-        selection.removeAllRanges();
-      });
-      // --- Helper Functions for API Usage Control ---
-      function canUseApi() {
-        const unlocked = localStorage.getItem("proUnlocked") === "true";
-        const usage = parseInt(localStorage.getItem("apiUsage") || "0");
-
-        if (unlocked) {
-          return true;
-        } else if (usage < 50) {
-          return true;
-        } else {
-          alert(
-            "🔒 You have reached the free usage limit. Please unlock full access."
-          );
-          window.location.href = "unlock.html";
-          return false;
-        }
-      }
-
-      function incrementApiUsage() {
-        let usage = parseInt(localStorage.getItem("apiUsage") || "0");
-        usage++;
-        localStorage.setItem("apiUsage", usage);
-      }
-    </script>
-  </body>
+<html lang="en-GB">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <title>AI coach | BodyBlueprint AI</title>
+ <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+ <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+ <link rel="icon" href="mark.svg" sizes="any" type="image/svg+xml">
+ <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+ <meta name="apple-mobile-web-app-title" content="BodyBlueprintAI">
+ <link rel="manifest" href="manifest.json">
+ <meta name="theme-color" content="#ffffff">
+ <link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
+ <link rel="stylesheet" href="styles.css">
+ <script src="app.js"></script>
+ <meta name="robots" content="noindex">
+</head>
+<body class="app">
+ <header class="sitehead"><div class="wrap top"><a class="brand" href="index.html"><img width="37" height="37" src="mark.svg" alt="">BodyBlueprint<b>AI</b></a>
+   <nav class="navline" aria-label="App"><a href="today.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 9 12 2l9 7v12h-6v-8H9v8H3Z"/></svg>Today</a><a href="weight.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>Weight</a><a href="meals.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v5a4 4 0 0 0 8 0V3M7 3v18m13 0V3c-3 0-5 6-5 11h5"/></svg>Meals</a><a href="chat.html" aria-current="page"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 18l-2 4 6-2h7a6 6 0 0 0 6-6V9a6 6 0 0 0-6-6H8a6 6 0 0 0-6 6v4q0 3 3 5ZM7 10h10M7 14h6"/></svg>Coach</a><a href="bmr.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12h.01"/></svg>Plan</a></nav><a class="usage" data-usage href="unlock.html">Access</a>
+ </div></header>
+ <main>
+<style>
+  #coach [hidden]{display:none!important}
+  #coach,#coach .panel{min-width:0}
+  #coach .prompts{display:flex;gap:8px;flex-wrap:wrap}
+  #coach .prompts button{padding:10px 14px;border-radius:25px;background:var(--pale);color:var(--iris,var(--blue));font-size:.85rem;font-weight:650;min-height:44px}
+  #coach #aiResponse{white-space:pre-wrap;overflow-wrap:anywhere}
+  #coach #responseContainer{scroll-margin-top:95px}
+  #coach .usage{border-radius:14px;text-align:left;padding:10px 12px;background:var(--pale);display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+  #coach #copyButton{padding:4px 8px;background:none;font-weight:650;color:var(--blue);min-height:44px}
+  #coach textarea{resize:vertical;min-height:125px}
+  #coachForm{gap:14px}
+</style>
+<div id="coach" class="stack">
+  <header class="pagehead">
+    <div class="eyebrow">AI coach</div>
+    <h1>Ask AL</h1>
+    <p>Bring a goal, a busy day or just the ingredients in your fridge.</p>
+  </header>
+  <form class="panel stack" id="coachForm">
+    <label for="userQuestion">What would you like help with?</label>
+    <textarea id="userQuestion" rows="4" placeholder="I have 30 minutes and a pair of dumbbells. Can you suggest a full-body workout?" required aria-describedby="questionTip"></textarea>
+    <p class="muted small">Pick a starting point and make it yours.</p>
+    <div class="prompts" aria-label="Example questions">
+      <button type="button" data-prompt="I have eggs, spinach and wraps. Can you suggest a quick, protein-rich lunch to take to work?">Pack a lunch</button>
+      <button type="button" data-prompt="I want to maintain muscle while losing fat. What could a three-day gym routine look like?">Plan my week</button>
+      <button type="button" data-prompt="My weight varies from day to day. How do I tell whether my overall trend is changing?">Read my trend</button>
+    </div>
+    <p class="muted small" id="questionTip">Each question starts fresh. Include your goal and any limits on your time or equipment.</p>
+    <div class="usage small">
+      <span class="muted" id="coachCost"></span>
+      <a class="link" id="coachAccess" href="unlock.html">Unlock full access</a>
+    </div>
+    <p class="muted small">Only your question goes to the AI service. Leave out personal details.</p>
+    <button type="submit" class="btn full" id="askButton">Ask AL</button>
+    <p id="coachStatus" class="small" role="status" hidden></p>
+    <a class="link small" id="coachManual" href="meals.html#manual" hidden>Log a meal manually for free</a>
+  </form>
+  <section class="panel stack" id="responseContainer" tabindex="-1" hidden>
+    <div class="row">
+      <h2>AL’s reply</h2>
+      <button id="copyButton" type="button">Copy</button>
+    </div>
+    <p id="aiResponse"></p>
+    <p class="small muted">AI suggestions can be wrong. Check health concerns with a qualified professional.</p>
+  </section>
+</div>
+<script defer src="chat.js"></script>
+ </main>
+ <footer class="wrap foot"><a class="brand" href="index.html"><img width="37" height="37" src="mark.svg" alt="">BodyBlueprint<b>AI</b></a>
+   <a href="index.html#how">Guide</a>
+   <a href="unlock.html">Access</a>
+   <a href="privacy.html">Privacy</a>
+   <a href="termsofservice.html">Terms</a>
+   <a href="https://docs.google.com/forms/d/e/1FAIpQLScWuioifFeZLgrZAhup2jRxz8hgREb0_buCOH1Fh7PmnteKOA/viewform" target="_blank" rel="noopener noreferrer">Feedback</a>
+ </footer>
+</body>
 </html>

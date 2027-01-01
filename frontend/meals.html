@@ -1,575 +1,168 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fuel | BodyBlueprint AI</title>
-    <meta name="description" content="Log your meals easily and get insights into goal progress, calorie, protein, macro and micro nutrient feedback instantly from the latest AI model. Fuel smarter with BodyBlueprint AI." />
+<html lang="en-GB">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <title>Meal tracker | BodyBlueprint AI</title>
+ <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+ <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+ <link rel="icon" href="mark.svg" sizes="any" type="image/svg+xml">
+ <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+ <meta name="apple-mobile-web-app-title" content="BodyBlueprintAI">
+ <link rel="manifest" href="manifest.json">
+ <meta name="theme-color" content="#ffffff">
+ <link rel="preload" href="700Bold.woff" as="font" type="font/woff" crossorigin>
+ <link rel="stylesheet" href="styles.css">
+ <script src="app.js"></script>
  
-    <script defer src="/_vercel/insights/script.js"></script>
-
-<!-- ✅ ADD THIS Font Awesome link here too -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-  />
-    <!-- Link to your updated Modern Biohacker CSS -->
-    <link rel="stylesheet" href="styles.css" />
-
-    <!-- Chart.js -->
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <!-- Luxon & Chart.js time adapter -->
-    <script src="https://cdn.jsdelivr.net/npm/luxon@3"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-luxon@1"></script>
-
-    <style>
-      /* Chart Container for Responsive Layout */
-      .chart-container {
-        position: relative;
-        width: 100%;
-        max-width: 800px; /* Adjust as needed */
-        margin: 0 auto; /* Center the chart */
-        height: 400px; /* Chart height */
-      }
-
-      /* Make the table more streamlined */
-      #weightTable {
-        margin: 1em auto;
-        width: 100%;
-        max-width: 600px;
-        border-collapse: collapse;
-      }
-      #weightTable th,
-      #weightTable td {
-        border: 1px solid #ccc;
-        padding: 0.5em;
-        text-align: center;
-      }
-      #weightTable thead {
-        background: #f2f2f2;
-      }
-      .delete-btn {
-        background-color: #dc3545; /* a red tone */
-        color: #fff;
-        border: none;
-        padding: 4px 8px;
-        border-radius: 3px;
-        cursor: pointer;
-      }
-      .delete-btn:hover {
-        background-color: #b02a37;
-      }
-      .reset-btn {
-        float: right;
-        margin-bottom: 1em;
-      }
-    </style>
-  </head>
-
-  <body>
-
-
-<!-- ✅ ADD THIS Font Awesome link here too -->
-  <link
-    rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-  />
-    <!-- Link to your updated Modern Biohacker CSS -->
-    <link rel="stylesheet" href="styles.css" />
-
-    <style>
-      /* Additional small tweaks (optional) */
-      #mealList {
-        list-style-type: none;
-        padding: 0;
-        text-align: left;
-      }
-      #mealList li {
-        margin-bottom: 5px;
-      }
-      .reset-btn {
-        float: right;
-        margin-bottom: 1em;
-      }
-    </style>
-  </head>
-
-  <body>
-    <!-- NAVIGATION -->
-    <nav>
-      <ul>
-        <li>
-          <a href="index.html"><i class="fas fa-home"></i> Home</a>
-        </li>
-        <li>
-          <a href="bmr.html"><i class="fas fa-bolt"></i> Blueprint</a>
-        </li>
-        <li>
-          <a href="weight.html"><i class="fas fa-chart-line"></i> Metrics</a>
-        </li>
-        <li>
-          <a href="meals.html"><i class="fas fa-utensils"></i> Fuel</a>
-        </li>
-        <li>
-          <a href="chat.html"><i class="fas fa-user"></i> AI Trainer</a>
-        </li>
-        <li>
-          <a href="unlock.html"><i class="fas fa-lock-open"></i> Unlock</a>
-        </li>
-      </ul>
-    </nav>
-
-    <!-- SUB-HERO / PAGE HEADER -->
-    <section class="small-hero" style="padding: 2em 1em">
-      <h1>
-        <span class="highlighted-title">Fuel</span>
-      </h1>
-      <p>Log your meals to get immediate AI nutrition insights.</p>
-    </section>
-
-    <section class="sub-hero"></section>
-    <main style="margin-top: -2em">
-      <section id="meals" class="page">
-        <!-- Main Title -->
-        <h2>Meal Tracker</h2>
-        <p>
-          Log your meals and instantly get calorie &amp; protein estimates to
-          power your results.
-        </p>
-
-        <!-- Reset Button properly left aligned -->
-        <!-- Reset Button: put inside a block-level div -->
-        <div class="reset-wrapper">
-          <button id="resetDataButton" class="reset-btn">Reset Day</button>
-        </div>
-
-        <!-- Add Meal Form -->
-        <form id="mealForm" style="text-align: left">
-          <h3>Add a Meal</h3>
-          <p>Describe your meal below:</p>
-
-          <label for="mealInput">Meal:</label><br />
-          <input
-            type="text"
-            id="mealInput"
-            placeholder="E.g., 2 eggs and toast"
-            required
-            style="width: 70%"
-          />
-          <button type="submit" id="addMealButton" class="button-blue">
-            Add Meal
-          </button>
-        </form>
-
-        <hr style="margin: 2em 0" />
-
-        <!-- Today's Nutrition Section -->
-        <h3>Today's Nutrition</h3>
-        <p><strong>Goal:</strong> <span id="goalDisplay">None</span></p>
-        <p>
-          <strong>Calories:</strong> <span id="totalCalories">0</span> /
-          <span id="targetCalories">0</span> kcal
-        </p>
-        <div class="progress-bar-container">
-          <div
-            id="calorieProgress"
-            class="progress-bar"
-            style="width: 0%; background-color: #42f59e"
-          ></div>
-        </div>
-
-        <p>
-          <strong>Protein:</strong> <span id="totalProtein">0</span>g /
-          <span id="targetProtein">0</span>g
-        </p>
-        <div class="progress-bar-container">
-          <div
-            id="proteinProgress"
-            class="progress-bar"
-            style="width: 0%; background-color: #9966ff"
-          ></div>
-        </div>
-
-        <hr style="margin: 2em 0" />
-
-        <!-- Meal Records -->
-        <h3>Meal Records</h3>
-        <ul id="mealList"></ul>
-
-        <hr style="margin: 2em 0" />
-
-        <!-- Daily Summary -->
-        <h3>Daily Summary</h3>
-<p id="dailySummary">Awaiting meal entries...</p>
-
-<hr style="margin: 2em 0" />
-
-<div id="feedbackSection"
-     style="display:none; text-align:center;">
-  <p><strong>Was this analysis helpful?</strong></p>
-
-  <button id="helpfulBtn" class="button-blue">
-    👍 Helpful
-  </button>
-
-  <button id="improveBtn" class="button-blue">
-    💡 Could Be Better
-  </button>
-
-  <div
-    id="feedbackThanks"
-    style="display:none; margin-top:1em; font-weight:bold;"
-  >
-    Thanks for helping improve BodyBlueprintAI! 🙌
-  </div>
+<script defer src="/_vercel/insights/script.js"></script><meta name="robots" content="noindex">
+</head>
+<body class="app">
+ <header class="sitehead"><div class="wrap top"><a class="brand" href="index.html"><img width="37" height="37" src="mark.svg" alt="">BodyBlueprint<b>AI</b></a>
+   <nav class="navline" aria-label="App"><a href="today.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 9 12 2l9 7v12h-6v-8H9v8H3Z"/></svg>Today</a><a href="weight.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>Weight</a><a href="meals.html" aria-current="page"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v5a4 4 0 0 0 8 0V3M7 3v18m13 0V3c-3 0-5 6-5 11h5"/></svg>Meals</a><a href="chat.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 18l-2 4 6-2h7a6 6 0 0 0 6-6V9a6 6 0 0 0-6-6H8a6 6 0 0 0-6 6v4q0 3 3 5ZM7 10h10M7 14h6"/></svg>Coach</a><a href="bmr.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12h.01"/></svg>Plan</a></nav><a class="usage" data-usage href="unlock.html">Access</a>
+ </div></header>
+ <main>
+<style>
+  #fuel [hidden]{display:none!important}
+  #fuel,#fuel .stack,#fuel .panel{min-width:0}
+  #fuel .food-totals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;font-variant-numeric:tabular-nums}
+  #fuel .food-totals b{font-size:clamp(1.6rem,7vw,2.3rem);display:block;letter-spacing:-.045em;line-height:1.1;margin:7px 0 2px}
+  #fuel .track{height:8px;border-radius:9px;overflow:hidden;background:var(--pale);margin-top:10px}
+  #fuel .track span{width:0;height:100%;display:block;border-radius:9px;background:var(--blue)}
+  #fuel #proteinProgress{background:var(--iris,var(--ink))}
+  #fuel .meal-mode{display:flex;padding:4px;border-radius:14px;background:var(--pale);gap:4px}
+  #fuel .meal-mode button{font-size:.92rem;color:var(--muted);flex:1;min-height:44px;border-radius:11px;padding:4px}
+  #fuel .meal-mode button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 2px 6px var(--ink)14}
+  #fuel .meal-label{color:var(--iris,var(--ink));font-size:.88rem;text-transform:none;letter-spacing:normal}
+  #fuel #selectedDay{width:auto;max-width:58%;font-size:16px;min-height:44px;padding:8px 10px}
+  #fuel .meal-action{font-size:.9rem;color:var(--blue);min-height:44px}
+  #fuel .meal-tools{font-size:.86rem;display:flex;flex-wrap:wrap;gap:6px 12px}
+  #fuel .meal-tools button{padding:7px 12px;border-radius:12px;border:1px solid var(--line);min-height:44px}
+  #fuel .meal-tools button:hover{background:var(--pale)}
+  #fuel #olderMeals{scroll-margin-top:16px;border-color:var(--iris,var(--line))}
+  #fuel #mealForm{scroll-margin-top:16px}
+  #fuel .entries .meal-controls{display:flex;gap:9px;flex-shrink:0}
+  #fuel .entries .delete-meal{color:var(--muted)}
+  #oldList button{white-space:nowrap}
+  #fuel .meal-actions{display:flex;align-items:center;gap:12px}
+  #fuel .meal-actions .btn{flex:1}
+  #fuel .meal-value{letter-spacing:-.02em;overflow-wrap:anywhere}
+  #fuel summary{font-weight:700;color:var(--blue);padding:8px 0}
+  #fuel label{min-width:0}
+  #fuel .review-label{margin-top:6px}
+  @media(max-width:405px){#fuel .entries .meal-controls{gap:1px;flex-direction:column}#fuel .entries li{padding:8px 0}}
+  
+  #fuel .entries{margin:0;padding:0;list-style:none}
+  #fuel .entries li{padding:14px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;justify-content:space-between}
+  #fuel .entries li:last-child{padding-bottom:0}
+  #fuel .entries li div{min-width:0;overflow-wrap:anywhere}
+  #fuel .entries button,#resetDataButton{background:none;color:var(--blue);font-weight:650;font-size:.86rem;min-height:44px;padding:0 3px;flex-shrink:0}
+  #fuel #dailySummary{white-space:pre-wrap;overflow-wrap:anywhere}
+  #fuel .usage{border-radius:14px;text-align:left;padding:10px 12px;background:var(--pale);display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+  #fuel textarea{min-height:85px;resize:vertical}
+  #fuel .stack.compact{gap:12px}
+</style>
+<div id="fuel" class="stack">
+  <header class="pagehead">
+    <div class="eyebrow">Meal tracker</div>
+    <h1>What did you eat?</h1>
+    <p>Estimate a meal with AI or enter the numbers from a label.</p>
+  </header>
+  <section class="panel stack compact" id="olderMeals" hidden>
+    <h2>Earlier meals need a date</h2>
+    <p class="small" id="oldNotice"></p>
+    <details>
+      <summary>Review and date these meals</summary>
+      <div class="stack compact">
+        <ul id="oldList" class="entries"></ul>
+        <label class="review-label">Date for all remaining meals
+          <input type="date" id="oldDate" required>
+        </label>
+        <button type="button" class="btn secondary full" id="assignOlder">Save to this date</button>
+      </div>
+    </details>
+  </section>
+  <section class="panel stack compact" aria-label="Daily totals">
+    <div class="row">
+      <label for="selectedDay" class="meal-label" id="dayLabel">Today</label>
+      <input type="date" id="selectedDay" required>
+    </div>
+    <button id="backToToday" type="button" class="meal-action" hidden>Back to today</button>
+    <div class="food-totals">
+      <div>Calories<b id="totalCalories">0</b>
+        <span class="small muted" id="calorieCaption">kcal</span>
+        <div class="track" aria-hidden="true"><span id="calorieProgress"></span></div>
+      </div>
+      <div>Protein<b id="totalProtein">0</b>
+        <span class="small muted" id="proteinCaption">grams</span>
+        <div class="track" aria-hidden="true"><span id="proteinProgress"></span></div>
+      </div>
+    </div>
+    <div class="usage small">
+      <span class="muted" id="goalDisplay">No daily target yet</span>
+      <a class="link" id="fuelPlan" href="bmr.html">Set my targets</a>
+    </div>
+  </section>
+  <form id="mealForm" class="panel stack compact">
+    <div class="meal-mode" role="group" aria-label="Entry method" id="mealMode">
+      <button type="button" id="aiMode" aria-pressed="true">AI estimate</button>
+      <button type="button" id="manualMode" aria-pressed="false">Enter manually</button>
+    </div>
+    <label for="mealInput" id="entryTitle">Describe your meal</label>
+    <textarea id="mealInput" rows="2" required placeholder="2 eggs, 1 slice of toast, 1 tsp butter" aria-describedby="mealTip"></textarea>
+    <div id="aiInfo" class="stack compact">
+      <p class="small muted" id="mealTip">Add portions, oils and drinks. Tap an example to edit it.</p>
+      <div class="meal-tools" aria-label="Meal examples">
+        <button type="button" data-example="50 g oats, 150 ml milk and 1 banana">Porridge</button>
+        <button type="button" data-example="1 wholemeal wrap, 100 g chicken, salad and 1 tbsp mayo">Chicken wrap</button>
+        <button type="button" data-example="150 g tofu, 200 g cooked rice, mixed peppers and 1 tsp olive oil">Tofu bowl</button>
+      </div>
+      <div class="usage small">
+        <strong id="mealCost"></strong>
+        <a class="link" id="mealAccess" href="unlock.html">Full access</a>
+      </div>
+      <p class="small">Analysis sends this day’s meals, your plan, activity and dated weights to the AI service.</p>
+    </div>
+    <div id="manualInfo" class="stack compact" hidden>
+      <div class="pair">
+        <label>Calories (kcal)<input id="manualCalories" required type="number" step="any" min="0" inputmode="decimal" placeholder="340" disabled></label>
+        <label>Protein (g)<input id="manualProtein" required type="number" step="any" min="0" inputmode="decimal" placeholder="22" disabled></label>
+      </div>
+      <label id="moveLabel" hidden>Meal date<input id="moveDate" type="date" required disabled></label>
+      <p class="small" id="manualTip">Free to save in this browser. No AI request.</p>
+    </div>
+    <div class="meal-actions">
+      <button id="cancelMeal" type="button" class="meal-action" hidden>Cancel</button>
+      <button class="btn" id="addMealButton" type="submit">Analyse &amp; log meal</button>
+    </div>
+    <p role="status" class="small" id="mealStatus" hidden></p>
+  </form>
+  <section class="panel stack compact">
+    <div class="row">
+      <h2>Meal log</h2>
+      <button id="resetDataButton" type="button" hidden>Clear day</button>
+    </div>
+    <p class="muted small" id="mealEmpty">Your first meal will appear here.</p>
+    <ul id="mealList" class="entries"></ul>
+    <label id="historyLabel" hidden>Past days<select id="mealHistoryDates"></select></label>
+    <p class="muted small">A new log starts at local midnight. Earlier days stay in this browser.</p>
+  </section>
+  <section class="panel stack" id="feedbackSection" hidden>
+    <h2>Your daily summary</h2>
+    <p id="dailySummary"></p>
+    <p class="muted small">AI estimates can vary. Check labels for exact amounts.</p>
+    <a class="link small" href="https://forms.gle/UhYorsde4aYVE9mKA" target="_blank" rel="noopener noreferrer">Give feedback on this analysis ↗</a>
+  </section>
 </div>
-      </section>
-    </main>
-
-    <footer class="footer-note">
-      <p>&copy; 2025 BodyBlueprint AI</p>
-    </footer>
-
-    <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        window.addEventListener("storage", event => {
-          if (["targetCalories", "tdee", "goalSince"].includes(event.key)) location.reload();
-        });
-        const hasPlan = localStorage.getItem("energyVersion") === "2" &&
-          Number(localStorage.getItem("targetCalories")) > 0;
-        const storedGoal = hasPlan ? localStorage.getItem("goal") : "Set a goal in Blueprint";
-        const storedTargetCalories = hasPlan ? Number(localStorage.getItem("targetCalories")) : null;
-        const storedWeight = parseFloat(localStorage.getItem("weight")) || 70;
-        const storedActivityLevel =
-          localStorage.getItem("activity") || "moderate";
-
-        // Display goal & target calories
-        document.getElementById("goalDisplay").innerText = storedGoal;
-        document.getElementById("targetCalories").innerText =
-          storedTargetCalories || "—";
-
-        // Calculate protein target based on weight & goal
-        let proteinMultiplier = 1.2;
-        if (storedGoal.includes("Cut") || storedGoal.includes("Bulk"))
-          proteinMultiplier = 1.6;
-        if (["high", "veryHigh"].includes(storedActivityLevel)) proteinMultiplier = 1.7;
-        const targetProtein = Math.round(storedWeight * proteinMultiplier);
-        document.getElementById("targetProtein").innerText = targetProtein;
-        localStorage.setItem("targetProtein", targetProtein);
-
-        // Reset Day Button
-        document
-          .getElementById("resetDataButton")
-          .addEventListener("click", function () {
-            if (
-              !confirm(
-                "Reset daily meal data? This will clear all meals for today."
-              )
-            )
-              return;
-            console.log("🔄 Resetting daily meal data...");
-            localStorage.removeItem("mealHistory");
-            localStorage.removeItem("totalCalories");
-            localStorage.removeItem("totalProtein");
-            localStorage.removeItem("dailySummary");
-
-            document.getElementById("mealList").innerHTML = "";
-            document.getElementById("totalCalories").innerText = "0";
-            document.getElementById("totalProtein").innerText = "0";
-            document.getElementById("calorieProgress").style.width = "0%";
-            document.getElementById("proteinProgress").style.width = "0%";
-            document.getElementById("dailySummary").innerText =
-              "Awaiting meal entries...";
-            document.getElementById("feedbackSection").style.display = "none";
-            document.getElementById("feedbackThanks").style.display = "none";
-
-            document.getElementById("helpfulBtn").style.display = "inline-block";
-            document.getElementById("improveBtn").style.display = "inline-block";
-            
-            console.log("✅ Daily meal data has been reset!");
-          });
-
-        // ----- SINGLE-CALL FLOW FOR ADDING A MEAL -----
-        async function addMealSingleCall(userMealInput) {
-          // 1) Load any existing meals from localStorage
-          const oldMeals =
-            JSON.parse(localStorage.getItem("mealHistory")) || [];
-
-          // 2) Build request body with current day data
-          const body = {
-            meal: userMealInput,
-            previousMeals: oldMeals,
-            goal: hasPlan ? storedGoal : "None",
-            targetCalories: storedTargetCalories,
-            activityLevel: localStorage.getItem("activity") || "moderate",
-            tdee: hasPlan ? Number(localStorage.getItem("tdee")) : null,
-            goalSince: hasPlan ? localStorage.getItem("goalSince") : null,
-            totalProtein: parseInt(localStorage.getItem("totalProtein")) || 0,
-            weightData: JSON.parse(localStorage.getItem("weightData")) || [],
-          };
-
-          console.log("🔎 Sending single-call request body:", body);
-
-          // 3) Make ONE API call
-          let responseJson;
-          try {
-            const resp = await fetch("https://bodyblueprint-ai.onrender.com/api/analyze-meal", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(body),
-            });
-
-            responseJson = await resp.json();
-            console.log("🔎 Single-call response:", responseJson);
-
-            if (resp.status !== 200 || responseJson.error) {
-              throw new Error(
-                "Server responded with error: " +
-                  (responseJson.error || resp.status)
-              );
-            }
-          } catch (err) {
-            console.error("❌ Single-call request failed:", err);
-            alert("Error analyzing meal. Please try again.");
-            return;
-          }
-
-          // 4) The server returns macros for the NEW meal + daily summary
-          const newMealMacros = {
-            name: userMealInput,
-            calories: responseJson.calories || 0,
-            protein: responseJson.protein || 0,
-          };
-
-          console.log("✅ newMealMacros from server:", newMealMacros);
-
-          // 5) Save the new meal to localStorage
-          oldMeals.push(newMealMacros);
-          localStorage.setItem("mealHistory", JSON.stringify(oldMeals));
-
-          // 6) Update the UI with the new meal
-          updateMealList(
-            newMealMacros.name,
-            newMealMacros.calories,
-            newMealMacros.protein
-          );
-          updateProgress(
-            newMealMacros.calories,
-            newMealMacros.protein,
-            storedTargetCalories,
-            parseInt(localStorage.getItem("targetProtein")) || 0
-          );
-
-          // 7) Update daily summary from server
-          if (responseJson.daily_summary) {
-  document.getElementById("dailySummary").innerText =
-    responseJson.daily_summary;
-
-  localStorage.setItem(
-    "dailySummary",
-    responseJson.daily_summary
-  );
-
-  document.getElementById("feedbackSection").style.display = "block";
-}
-
-          // 8) Re-run UI restore in case you do more stuff
-          updateUIFromStorage();
-        }
-
-        function canUseApi() {
-          const unlocked = localStorage.getItem("proUnlocked") === "true";
-          const usage = parseInt(localStorage.getItem("apiUsage") || "0");
-
-          if (unlocked) {
-            return true; // Unlimited if unlocked
-          } else if (usage < 50) {
-            return true; // Still allowed
-          } else {
-            alert(
-              "🔒 You have reached the free usage limit. Please unlock full access."
-            );
-            window.location.href = "unlock.html"; // Redirect to Unlock page
-            return false;
-          }
-        }
-
-        function incrementApiUsage() {
-          let usage = parseInt(localStorage.getItem("apiUsage") || "0");
-          usage++;
-          localStorage.setItem("apiUsage", usage);
-        }
-       
-        // ----- THE MEAL FORM SUBMIT -----
-        document
-          .getElementById("mealForm")
-          .addEventListener("submit", async (event) => {
-            event.preventDefault();
-
-            if (!canUseApi()) return; // 🚨 ADD THIS AT THE VERY TOP!
-
-            const mealInput = document.getElementById("mealInput").value.trim();
-            const addMealButton = document.getElementById("addMealButton");
-
-            if (!mealInput) return;
-
-            incrementApiUsage(); // 🚨 ADD THIS just before you send the request!
-
-            addMealButton.textContent = "Analyzing...";
-            addMealButton.disabled = true;
-
-            await addMealSingleCall(mealInput);
-
-            addMealButton.textContent = "Add Meal";
-            addMealButton.disabled = false;
-            document.getElementById("mealInput").value = "";
-          });
-
-        // ----- HELPER: SHOW NEWLY ADDED MEAL IN LIST -----
-        function updateMealList(meal, calories, protein, index) {
-          const mealList = document.getElementById("mealList");
-          const listItem = document.createElement("li");
-
-          listItem.innerHTML = `
-            <strong>${meal}</strong>: ${calories} kcal, ${protein}g protein
-            <button class="delete-btn" data-index="${index}">x</button>
-          `;
-
-          mealList.appendChild(listItem);
-
-          // Delete button for each meal
-          listItem
-            .querySelector(".delete-btn")
-            .addEventListener("click", function () {
-              deleteMeal(index);
-            });
-        }
-
-        function deleteMeal(index) {
-          let meals = JSON.parse(localStorage.getItem("mealHistory")) || [];
-          if (index >= 0 && index < meals.length) {
-            meals.splice(index, 1);
-            localStorage.setItem("mealHistory", JSON.stringify(meals));
-
-            // Recalculate totals
-            let totalCalories = 0;
-            let totalProtein = 0;
-            meals.forEach((m) => {
-              totalCalories += m.calories;
-              totalProtein += m.protein;
-            });
-
-            localStorage.setItem("totalCalories", totalCalories);
-            localStorage.setItem("totalProtein", totalProtein);
-
-            // Refresh UI
-            updateUIFromStorage();
-          }
-        }
-
-        // ----- HELPER: UPDATE PROGRESS BARS -----
-        function updateProgress(
-          calories,
-          protein,
-          targetCalories,
-          targetProtein
-        ) {
-          const oldCals = parseInt(localStorage.getItem("totalCalories")) || 0;
-          const oldProt = parseInt(localStorage.getItem("totalProtein")) || 0;
-
-          const newCalories = oldCals + calories;
-          const newProtein = oldProt + protein;
-
-          document.getElementById("totalCalories").innerText = newCalories;
-          document.getElementById("totalProtein").innerText = newProtein;
-
-          const caloriePercent = Math.min(
-            targetCalories ? Math.floor((newCalories / targetCalories) * 100) : 0,
-            100
-          );
-          const proteinPercent = Math.min(
-            Math.floor((newProtein / targetProtein) * 100),
-            100
-          );
-
-          document.getElementById("calorieProgress").style.width =
-            caloriePercent + "%";
-          document.getElementById("proteinProgress").style.width =
-            proteinPercent + "%";
-
-          // Store updated totals
-          localStorage.setItem("totalCalories", newCalories);
-          localStorage.setItem("totalProtein", newProtein);
-        }
-
-        // ------------------------------
-// Daily Summary Feedback
-// ------------------------------
-
-document
-  .getElementById("helpfulBtn")
-  ?.addEventListener("click", () => {
-
-    window.open(
-      "https://forms.gle/UhYorsde4aYVE9mKA",
-      "_blank"
-    );
-
-    document.getElementById("feedbackThanks").style.display = "block";
-  });
-
-document
-  .getElementById("improveBtn")
-  ?.addEventListener("click", () => {
-
-    window.open(
-      "https://forms.gle/UhYorsde4aYVE9mKA",
-      "_blank"
-    );
-
-    document.getElementById("feedbackThanks").style.display = "block";
-  });
-        // ----- HELPER: RESTORE UI FROM LOCALSTORAGE -----
-        function updateUIFromStorage() {
-          document.getElementById("mealList").innerHTML = "";
-
-          const meals = JSON.parse(localStorage.getItem("mealHistory")) || [];
-          meals.forEach((m, i) =>
-            updateMealList(m.name, m.calories, m.protein, i)
-          );
-
-          const totalCalories =
-            parseInt(localStorage.getItem("totalCalories")) || 0;
-          const totalProtein =
-            parseInt(localStorage.getItem("totalProtein")) || 0;
-          const targetCalories = storedTargetCalories;
-          const tProtein =
-            parseInt(localStorage.getItem("targetProtein")) || 100;
-
-          document.getElementById("totalCalories").innerText = totalCalories;
-          document.getElementById("totalProtein").innerText = totalProtein;
-
-          document.getElementById("calorieProgress").style.width = `${Math.min(
-            targetCalories ? (totalCalories / targetCalories) * 100 : 0,
-            100
-          )}%`;
-          document.getElementById("proteinProgress").style.width = `${Math.min(
-            (totalProtein / tProtein) * 100,
-            100
-          )}%`;
-
-          const dailySummary =
-  localStorage.getItem("dailySummary") || "Awaiting meal entries...";
-
-document.getElementById("dailySummary").innerText = dailySummary;
-
-if (dailySummary !== "Awaiting meal entries...") {
-  document.getElementById("feedbackSection").style.display = "block";
-}
-}
-        // Initial load
-        updateUIFromStorage();
-      });
-    </script>
-  </body>
+<script defer src="log.js"></script>
+<script defer src="meals.js"></script>
+ </main>
+ <footer class="wrap foot"><a class="brand" href="index.html"><img width="37" height="37" src="mark.svg" alt="">BodyBlueprint<b>AI</b></a>
+   <a href="index.html#how">Guide</a>
+   <a href="unlock.html">Access</a>
+   <a href="privacy.html">Privacy</a>
+   <a href="termsofservice.html">Terms</a>
+   <a href="https://docs.google.com/forms/d/e/1FAIpQLScWuioifFeZLgrZAhup2jRxz8hgREb0_buCOH1Fh7PmnteKOA/viewform" target="_blank" rel="noopener noreferrer">Feedback</a>
+ </footer>
+</body>
 </html>
