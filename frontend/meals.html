@@ -232,9 +232,13 @@
 
     <script>
       document.addEventListener("DOMContentLoaded", function () {
-        const storedGoal = localStorage.getItem("goal") || "None";
-        const storedTargetCalories =
-          parseInt(localStorage.getItem("targetCalories")) || 2000;
+        window.addEventListener("storage", event => {
+          if (["targetCalories", "tdee", "goalSince"].includes(event.key)) location.reload();
+        });
+        const hasPlan = localStorage.getItem("energyVersion") === "2" &&
+          Number(localStorage.getItem("targetCalories")) > 0;
+        const storedGoal = hasPlan ? localStorage.getItem("goal") : "Set a goal in Blueprint";
+        const storedTargetCalories = hasPlan ? Number(localStorage.getItem("targetCalories")) : null;
         const storedWeight = parseFloat(localStorage.getItem("weight")) || 70;
         const storedActivityLevel =
           localStorage.getItem("activity") || "moderate";
@@ -242,13 +246,13 @@
         // Display goal & target calories
         document.getElementById("goalDisplay").innerText = storedGoal;
         document.getElementById("targetCalories").innerText =
-          storedTargetCalories;
+          storedTargetCalories || "—";
 
         // Calculate protein target based on weight & goal
         let proteinMultiplier = 1.2;
         if (storedGoal.includes("Cut") || storedGoal.includes("Bulk"))
           proteinMultiplier = 1.6;
-        if (storedActivityLevel === "high") proteinMultiplier = 1.7;
+        if (["high", "veryHigh"].includes(storedActivityLevel)) proteinMultiplier = 1.7;
         const targetProtein = Math.round(storedWeight * proteinMultiplier);
         document.getElementById("targetProtein").innerText = targetProtein;
         localStorage.setItem("targetProtein", targetProtein);
@@ -295,11 +299,11 @@
           const body = {
             meal: userMealInput,
             previousMeals: oldMeals,
-            goal: localStorage.getItem("goal") || "None",
-            targetCalories:
-              parseInt(localStorage.getItem("targetCalories")) || 2000,
+            goal: hasPlan ? storedGoal : "None",
+            targetCalories: storedTargetCalories,
             activityLevel: localStorage.getItem("activity") || "moderate",
-            BMR: parseInt(localStorage.getItem("bmr")) || 1800,
+            tdee: hasPlan ? Number(localStorage.getItem("tdee")) : null,
+            goalSince: hasPlan ? localStorage.getItem("goalSince") : null,
             totalProtein: parseInt(localStorage.getItem("totalProtein")) || 0,
             weightData: JSON.parse(localStorage.getItem("weightData")) || [],
           };
@@ -352,7 +356,7 @@
           updateProgress(
             newMealMacros.calories,
             newMealMacros.protein,
-            parseInt(localStorage.getItem("targetCalories")) || 2000,
+            storedTargetCalories,
             parseInt(localStorage.getItem("targetProtein")) || 0
           );
 
@@ -480,7 +484,7 @@
           document.getElementById("totalProtein").innerText = newProtein;
 
           const caloriePercent = Math.min(
-            Math.floor((newCalories / targetCalories) * 100),
+            targetCalories ? Math.floor((newCalories / targetCalories) * 100) : 0,
             100
           );
           const proteinPercent = Math.min(
@@ -538,8 +542,7 @@ document
             parseInt(localStorage.getItem("totalCalories")) || 0;
           const totalProtein =
             parseInt(localStorage.getItem("totalProtein")) || 0;
-          const targetCalories =
-            parseInt(localStorage.getItem("targetCalories")) || 2000;
+          const targetCalories = storedTargetCalories;
           const tProtein =
             parseInt(localStorage.getItem("targetProtein")) || 100;
 
@@ -547,7 +550,7 @@ document
           document.getElementById("totalProtein").innerText = totalProtein;
 
           document.getElementById("calorieProgress").style.width = `${Math.min(
-            (totalCalories / targetCalories) * 100,
+            targetCalories ? (totalCalories / targetCalories) * 100 : 0,
             100
           )}%`;
           document.getElementById("proteinProgress").style.width = `${Math.min(

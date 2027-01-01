@@ -1,7 +1,8 @@
-const CACHE_NAME = "bodyblueprint-cache-v1";
+const CACHE_NAME = "bodyblueprint-cache-v2";
 const urlsToCache = [
   "index.html",
   "bmr.html",
+  "energy.js",
   "weight.html",
   "meals.html",
   "chat.html",
@@ -20,7 +21,7 @@ self.addEventListener("install", (event) => {
 
 self.addEventListener("fetch", (event) => {
   event.respondWith(
-    caches.match(event.request).then((response) => {
+    caches.match(event.request, { cacheName: CACHE_NAME }).then((response) => {
       return response || fetch(event.request);
     })
   );

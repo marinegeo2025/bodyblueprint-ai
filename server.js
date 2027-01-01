@@ -1,3 +1,4 @@
+const Energy = require("./frontend/energy.js");
 // ✅ Load environment variables
 require("dotenv").config();
 
@@ -52,7 +53,7 @@ app.post("/api/analyze-meal", async (req, res) => {
 
   try {
     // Destructure fields from request
-    const { meal, previousMeals, goal, targetCalories, activityLevel, totalProtein, BMR, weightData } = req.body;
+    const { meal, previousMeals, goal, targetCalories, activityLevel, tdee, goalSince, weightData } = req.body;
 
     // Enforce a non-empty meal
     if (!meal) {
@@ -67,27 +68,13 @@ app.post("/api/analyze-meal", async (req, res) => {
 
     console.log("🔎 Analyzing meal:", meal);
 
-    // ✅ Build a weightSummary for the AI prompt if >=10 days of data
-    let weightSummary = "No weight trend data available.";
-    if (weightData && weightData.length >= 10) {
-      // Use the LAST 10 entries instead of the first 10 entries
-      const past10Days = weightData.slice(-10);
-      const weights = past10Days.map(entry => entry.weightKg);
-      const firstWeight = weights[0];
-      const lastWeight = weights[weights.length - 1];
-
-      // Calculate actual vs expected weight change
-      const actualChange = (lastWeight - firstWeight) / 10; // kg/day
-      const calorieDeficit = (BMR - targetCalories) * 10;   // kcal over 10 days
-      const expectedChange = (calorieDeficit / 7700).toFixed(2); // 7700 kcal ~ 1 kg fat
-
-      weightSummary = `
-      - **Actual weight change (last 10 days):** ${actualChange.toFixed(2)} kg
-      - **Expected weight change (based on calories):** ${expectedChange} kg
-      - **Calories consumed daily:** ${targetCalories} kcal
-      - **Protein intake daily:** ${totalProtein}g
-      `.trim();
-    }
+    const trend = Energy.trend(weightData, tdee, targetCalories, goalSince);
+    const weightSummary = trend
+      ? `From ${trend.start} to ${trend.end} (${trend.days} elapsed days):
+        Observed scale change ${trend.observed} kg.
+        Estimated change if eating the target every day ${trend.expected} kg
+        at estimated maintenance of ${tdee} kcal/day. Negative means loss.`
+      : "No comparable trend yet. Skip weight analysis.";
 
     // ✅ Call OpenAI with the assembled prompt
     const completion = await openai.chat.completions.create({
@@ -121,8 +108,9 @@ You MUST:
    - Give 1 or 2 specific, science-based performance nutrition tips relevant to the user's stated goal. Briefly justify their benefit.
 
 4. **Weight Analysis**
-   - IF provided, briefly analyze actual vs expected weight trends based on calories consumed versus BMR/target deficit or surplus.
-   - Concisely suggest practical dietary adjustments if progress is not aligned with expectations.
+   - Use only the supplied comparison. The calorie target is a plan, not measured intake.
+   - Mention uncertainty from water and maintenance estimates. Do not infer fat change,
+     diagnose non-adherence or prescribe a calorie adjustment from this comparison.
 
 5. **Motivational Ending**
    - In professional style end with a brief, positive, encouraging, motivational statement about progress.
@@ -146,11 +134,7 @@ You MUST:
 - Activity Level: "${activityLevel}"
 
 **Weight Trends**
-Here are the recent weight measurements with dates:
-${weightData.map(w => `- ${w.date}: ${w.weightKg} kg`).join("\n")}
-
-Analyze if actual weight changes match expected changes based on the target calories and BMR.
-
+${weightSummary}
 
 Respond ONLY with valid JSON format as described.`
     }

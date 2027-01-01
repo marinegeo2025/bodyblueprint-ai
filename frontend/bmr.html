@@ -57,10 +57,10 @@
       <section id="bmr" class="page">
         <form id="bmrForm">
           <h2>Calculate Your TDEE</h2>
-          <p>Enter your details to see your Basal Metabolic Rate.</p>
+          <p>For adults aged 18+ who are not pregnant or breastfeeding. Use your usual week, including work, walking and training.</p>
 
           <label for="age">Age:</label><br />
-          <input type="number" id="age" required /><br /><br />
+          <input type="number" id="age" min="18" required /><br /><br />
 
           <label for="gender">Gender:</label><br />
           <select id="gender">
@@ -69,16 +69,18 @@
           ><br /><br />
 
           <label for="height">Height (cm):</label><br />
-          <input type="number" id="height" required /><br /><br />
+          <input type="number" id="height" min="1" step="0.1" required /><br /><br />
 
           <label for="weight">Weight (kg):</label><br />
-          <input type="number" id="weight" required /><br /><br />
+          <input type="number" id="weight" min="0.1" step="0.1" required /><br /><br />
 
-          <label for="activity">Training Frequency:</label><br />
-          <select id="activity">
-            <option value="low">Occasional</option>
-            <option value="moderate">1-2x per week</option>
-            <option value="high">5x per week</option></select
+          <label for="activity">Daily activity including training:</label><br />
+          <select id="activity" required>
+            <option value="">Choose your usual activity</option>
+            <option value="low">Mostly seated, little exercise ×1.4</option>
+            <option value="moderate">Seated work, regular walks or training ×1.6</option>
+            <option value="high">On your feet often, frequent training ×1.8</option>
+            <option value="veryHigh">Physical work and demanding training ×2.0</option></select
           ><br /><br />
 
           <!-- Use your teal button style (button4) for consistency -->
@@ -90,9 +92,10 @@
         <!-- GOAL SECTION -->
         <h2 style="margin-top: 2em">Set Your Goal</h2>
         <p>
-          <strong>Suggested Ranges:</strong> Light cut/bulk: 250 kcal | Heavy
-          cut/bulk: 500 kcal
+          Choose a daily adjustment in kcal. Start small and review your weight trend.
+          Exercise is already included in maintenance.
         </p>
+        <p id="forecast" aria-live="polite"></p>
         <p><strong>Current Goal:</strong> <span id="goalDisplay">None</span></p>
         <p>
           <strong>Target Calories:</strong>
@@ -116,12 +119,8 @@
         <br /><br />
 
         <!-- MAINTAIN GOAL -->
-        <label for="maintainCalories">Maintain:</label>
-        <input
-          type="number"
-          id="maintainCalories"
-          placeholder="Adjust maintain kcal"
-        />
+        <label for="maintainCalories">Maintenance adjustment (optional):</label>
+        <input type="number" id="maintainCalories" placeholder="0 kcal" />
         <button class="button-blue" onclick="setGoal('maintain')">
           Set Maintain Goal
         </button>
@@ -133,110 +132,68 @@
       &copy; 2025 BodyBlueprint AI
     </footer>
 
-    <!-- SCRIPT LOGIC -->
+    <script src="energy.js"></script>
     <script>
-      document.addEventListener("DOMContentLoaded", function () {
-        // Load stored activity level
-        const storedActivity = localStorage.getItem("activity") || "moderate";
-        document.getElementById("activity").value = storedActivity;
-
-        // Update localStorage on change
-        document
-          .getElementById("activity")
-          .addEventListener("change", function () {
-            localStorage.setItem("activity", this.value);
-          });
-
-        updateGoalDisplay();
+      const el = id => document.getElementById(id);
+      const read = key => localStorage.getItem(key);
+      const save = (key, value) => localStorage.setItem(key, value);
+      let calculated = read("energyVersion") === "2";
+      if (calculated) el("activity").value = read("activity");
+      el("bmrForm").addEventListener("input", () => {
+        calculated = false;
+        el("bmrResults").innerText = "Calculate again to use these changes.";
       });
 
-      document
-        .getElementById("bmrForm")
-        .addEventListener("submit", function (event) {
-          event.preventDefault();
-
-          const age = parseInt(document.getElementById("age").value);
-          const gender = document.getElementById("gender").value;
-          const weight = parseFloat(document.getElementById("weight").value);
-          const height = parseFloat(document.getElementById("height").value);
-          const activityLevel = document.getElementById("activity").value;
-
-          if (!age || !weight || !height) {
-            alert("Please enter all fields correctly.");
-            return;
+      el("bmrForm").addEventListener("submit", event => {
+        event.preventDefault();
+        try {
+          const weight = el("weight").valueAsNumber;
+          const activity = el("activity").value;
+          const { bmr, tdee } = Energy.estimate(el("age").valueAsNumber,
+            el("gender").value, el("height").valueAsNumber, weight, activity);
+          if (read("energyVersion") !== "2" || Number(read("tdee")) !== tdee) {
+            for (const key of ["goal","targetCalories","goalSince"]) localStorage.removeItem(key);
           }
-
-          // Calculate BMR
-          let bmr;
-          if (gender === "male") {
-            bmr = 10 * weight + 6.25 * height - 5 * age + 5;
-          } else {
-            bmr = 10 * weight + 6.25 * height - 5 * age - 161;
-          }
-
-          // Activity multiplier
-          let activityMultiplier = 1.0; // Default base
-          if (activityLevel === "moderate") activityMultiplier = 1.05;
-          if (activityLevel === "high") activityMultiplier = 1.1;
-
-          const tdee = bmr * activityMultiplier;
-
-          document.getElementById("bmrResults").innerHTML = `
-          <h3>Your Results</h3>
-          <p><strong>BMR (Base):</strong> ${bmr.toFixed(2)} kcal/day</p>
-          <p><strong>TDEE (with Activity):</strong> ${tdee.toFixed(
-            2
-          )} kcal/day</p>
-        `;
-
-          // Store values
-          localStorage.setItem("bmr", bmr.toFixed(2));
-          localStorage.setItem("tdee", tdee.toFixed(2));
-          localStorage.setItem("activity", activityLevel);
-          localStorage.setItem("weight", weight.toFixed(2));
-
-          updateGoalDisplay();
-        });
+          for (const [key, value] of Object.entries({ bmr, tdee, activity, weight, energyVersion: 2 })) save(key, value);
+          calculated = true;
+          display();
+        } catch (error) { alert(error.message); }
+      });
 
       function setGoal(type) {
-        const tdee = parseFloat(localStorage.getItem("tdee")) || 0;
-        let goal, targetCalories;
+        if (!calculated) return alert("Calculate your TDEE first.");
+        const field = el(type + "Calories");
+        const amount = field.value === "" && field.validity.valid
+          ? (type === "maintain" ? 0 : 250) : field.valueAsNumber;
+        try {
+          const { target } = Energy.plan(Number(read("tdee")), type, amount);
+          if (!read("goalSince") || Number(read("targetCalories")) !== target) {
+            const now = new Date();
+            save("goalSince", new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0,10));
+          }
+          save("goal", type === "maintain" ? (amount ? "Maintain (" + amount + " kcal adjustment)" : "Maintain") :
+            type === "cut" ? "Cut (-" + amount + " kcal)" : "Bulk (+" + amount + " kcal)");
+          save("targetCalories", target);
+          display();
+        } catch (error) { alert(error.message); }
+      }
 
-        if (type === "cut") {
-          const deficit =
-            parseFloat(document.getElementById("cutCalories").value) || 250;
-          targetCalories = tdee - deficit;
-          goal = `Cut (-${deficit} kcal)`;
-        } else if (type === "bulk") {
-          const surplus =
-            parseFloat(document.getElementById("bulkCalories").value) || 250;
-          targetCalories = tdee + surplus;
-          goal = `Bulk (+${surplus} kcal)`;
-        } else {
-          // maintain
-          const maintainAdjustment =
-            parseFloat(document.getElementById("maintainCalories").value) || 0;
-          targetCalories = tdee + maintainAdjustment;
-          goal = "Maintain";
+      function display() {
+        if (!calculated) {
+          el("bmrResults").innerText = "Calculate maintenance and set a goal using the updated activity estimates.";
+          return;
         }
-
-        localStorage.setItem("goal", goal);
-        localStorage.setItem("targetCalories", targetCalories.toFixed(2));
-
-        updateGoalDisplay();
+        const tdee = Number(read("tdee")), target = Number(read("targetCalories"));
+        el("bmrResults").innerText = "Estimated resting needs (BMR) " + read("bmr") +
+          " kcal/day · Estimated maintenance (TDEE) " + tdee + " kcal/day";
+        el("goalDisplay").innerText = read("goal") || "Choose a goal below";
+        el("targetCalories").innerText = target ? target + " kcal/day" : "—";
+        const delta = target - tdee;
+        el("forecast").innerText = !target ? "" : !delta ? "Expected trend at target is stable weight." :
+          "At target, roughly " + Math.abs(Energy.change(delta, 7)).toFixed(2) +
+          " kg " + (delta < 0 ? "loss" : "gain") + " per week. Water shifts and changing energy needs affect the actual trend.";
       }
-
-      function updateGoalDisplay() {
-        const goal = localStorage.getItem("goal") || "None";
-        const targetCalories = localStorage.getItem("targetCalories") || "-";
-        const activityLevel = localStorage.getItem("activity") || "moderate";
-
-        document.getElementById("goalDisplay").innerText = goal;
-        document.getElementById(
-          "targetCalories"
-        ).innerText = `${targetCalories} kcal/day`;
-        document.getElementById("activity").value = activityLevel;
-      }
-          </script>
+      display();
+    </script>
   </body>
 </html>
