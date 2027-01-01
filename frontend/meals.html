@@ -26,12 +26,34 @@
   #fuel .food-totals b{font-size:clamp(1.6rem,7vw,2.3rem);display:block;letter-spacing:-.045em;line-height:1.1;margin:7px 0 2px}
   #fuel .track{height:8px;border-radius:9px;overflow:hidden;background:var(--pale);margin-top:10px}
   #fuel .track span{width:0;height:100%;display:block;border-radius:9px;background:var(--blue)}
-  #fuel #proteinProgress{background:var(--ink)}
-  #fuel #mealList{margin:0;padding:0;list-style:none}
-  #fuel #mealList li{padding:14px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;justify-content:space-between}
-  #fuel #mealList li:last-child{padding-bottom:0}
-  #fuel #mealList li div{min-width:0;overflow-wrap:anywhere}
-  #fuel #mealList button,#resetDataButton{background:none;color:var(--blue);font-weight:650;font-size:.86rem;min-height:44px;padding:0 3px;flex-shrink:0}
+  #fuel #proteinProgress{background:var(--iris,var(--ink))}
+  #fuel .meal-mode{display:flex;padding:4px;border-radius:14px;background:var(--pale);gap:4px}
+  #fuel .meal-mode button{font-size:.92rem;color:var(--muted);flex:1;min-height:44px;border-radius:11px;padding:4px}
+  #fuel .meal-mode button[aria-pressed=true]{background:white;color:var(--blue);box-shadow:0 2px 6px var(--ink)14}
+  #fuel .meal-label{color:var(--iris,var(--ink));font-size:.88rem;text-transform:none;letter-spacing:normal}
+  #fuel #selectedDay{width:auto;max-width:58%;font-size:16px;min-height:44px;padding:8px 10px}
+  #fuel .meal-action{font-size:.9rem;color:var(--blue);min-height:44px}
+  #fuel .meal-tools{font-size:.86rem;display:flex;flex-wrap:wrap;gap:6px 12px}
+  #fuel .meal-tools button{padding:7px 12px;border-radius:12px;border:1px solid var(--line);min-height:44px}
+  #fuel .meal-tools button:hover{background:var(--pale)}
+  #fuel #olderMeals{scroll-margin-top:16px;border-color:var(--iris,var(--line))}
+  #fuel #mealForm{scroll-margin-top:16px}
+  #fuel .entries .meal-controls{display:flex;gap:9px;flex-shrink:0}
+  #fuel .entries .delete-meal{color:var(--muted)}
+  #oldList button{white-space:nowrap}
+  #fuel .meal-actions{display:flex;align-items:center;gap:12px}
+  #fuel .meal-actions .btn{flex:1}
+  #fuel .meal-value{letter-spacing:-.02em;overflow-wrap:anywhere}
+  #fuel summary{font-weight:700;color:var(--blue);padding:8px 0}
+  #fuel label{min-width:0}
+  #fuel .review-label{margin-top:6px}
+  @media(max-width:405px){#fuel .entries .meal-controls{gap:1px;flex-direction:column}#fuel .entries li{padding:8px 0}}
+  
+  #fuel .entries{margin:0;padding:0;list-style:none}
+  #fuel .entries li{padding:14px 0;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;justify-content:space-between}
+  #fuel .entries li:last-child{padding-bottom:0}
+  #fuel .entries li div{min-width:0;overflow-wrap:anywhere}
+  #fuel .entries button,#resetDataButton{background:none;color:var(--blue);font-weight:650;font-size:.86rem;min-height:44px;padding:0 3px;flex-shrink:0}
   #fuel #dailySummary{white-space:pre-wrap;overflow-wrap:anywhere}
   #fuel .usage{border-radius:14px;text-align:left;padding:10px 12px;background:var(--pale);display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
   #fuel textarea{min-height:85px;resize:vertical}
@@ -41,9 +63,28 @@
   <header class="pagehead">
     <div class="eyebrow">Meal tracker</div>
     <h1>What did you eat?</h1>
-    <p>Describe a meal or snack to estimate your calories and protein.</p>
+    <p>Estimate a meal with AI or enter the numbers from a label.</p>
   </header>
-  <section class="panel stack" aria-label="Daily totals">
+  <section class="panel stack compact" id="olderMeals" hidden>
+    <h2>Earlier meals need a date</h2>
+    <p class="small" id="oldNotice"></p>
+    <details>
+      <summary>Review and date these meals</summary>
+      <div class="stack compact">
+        <ul id="oldList" class="entries"></ul>
+        <label class="review-label">Date for all remaining meals
+          <input type="date" id="oldDate" required>
+        </label>
+        <button type="button" class="btn secondary full" id="assignOlder">Save to this date</button>
+      </div>
+    </details>
+  </section>
+  <section class="panel stack compact" aria-label="Daily totals">
+    <div class="row">
+      <label for="selectedDay" class="meal-label" id="dayLabel">Today</label>
+      <input type="date" id="selectedDay" required>
+    </div>
+    <button id="backToToday" type="button" class="meal-action" hidden>Back to today</button>
     <div class="food-totals">
       <div>Calories<b id="totalCalories">0</b>
         <span class="small muted" id="calorieCaption">kcal</span>
@@ -60,25 +101,48 @@
     </div>
   </section>
   <form id="mealForm" class="panel stack compact">
-    <label for="mealInput">Add a meal</label>
-    <textarea id="mealInput" rows="3" required placeholder="2 eggs, 1 slice of wholemeal toast, 1 tsp butter" aria-describedby="mealTip"></textarea>
-    <p class="muted small" id="mealTip">Include portions, drinks, oils and sauces. Rough amounts are fine.</p>
-    <button class="btn full" id="addMealButton" type="submit">Analyse &amp; log meal</button>
-    <div class="usage small">
-      <span class="muted" id="mealCost"></span>
-      <a class="link" id="mealAccess" href="unlock.html">Unlock full access</a>
+    <div class="meal-mode" role="group" aria-label="Entry method" id="mealMode">
+      <button type="button" id="aiMode" aria-pressed="true">AI estimate</button>
+      <button type="button" id="manualMode" aria-pressed="false">Enter manually</button>
+    </div>
+    <label for="mealInput" id="entryTitle">Describe your meal</label>
+    <textarea id="mealInput" rows="2" required placeholder="2 eggs, 1 slice of toast, 1 tsp butter" aria-describedby="mealTip"></textarea>
+    <div id="aiInfo" class="stack compact">
+      <p class="small muted" id="mealTip">Add portions, oils and drinks. Tap an example to edit it.</p>
+      <div class="meal-tools" aria-label="Meal examples">
+        <button type="button" data-example="50 g oats, 150 ml milk and 1 banana">Porridge</button>
+        <button type="button" data-example="1 wholemeal wrap, 100 g chicken, salad and 1 tbsp mayo">Chicken wrap</button>
+        <button type="button" data-example="150 g tofu, 200 g cooked rice, mixed peppers and 1 tsp olive oil">Tofu bowl</button>
+      </div>
+      <div class="usage small">
+        <strong id="mealCost"></strong>
+        <a class="link" id="mealAccess" href="unlock.html">Full access</a>
+      </div>
+      <p class="small">Analysis sends this day’s meals, your plan, activity and dated weights to the AI service.</p>
+    </div>
+    <div id="manualInfo" class="stack compact" hidden>
+      <div class="pair">
+        <label>Calories (kcal)<input id="manualCalories" required type="number" step="any" min="0" inputmode="decimal" placeholder="340" disabled></label>
+        <label>Protein (g)<input id="manualProtein" required type="number" step="any" min="0" inputmode="decimal" placeholder="22" disabled></label>
+      </div>
+      <label id="moveLabel" hidden>Meal date<input id="moveDate" type="date" required disabled></label>
+      <p class="small" id="manualTip">Free to save in this browser. No AI request.</p>
+    </div>
+    <div class="meal-actions">
+      <button id="cancelMeal" type="button" class="meal-action" hidden>Cancel</button>
+      <button class="btn" id="addMealButton" type="submit">Analyse &amp; log meal</button>
     </div>
     <p role="status" class="small" id="mealStatus" hidden></p>
-    <p class="muted small">Logs are saved in this browser. Analysis sends your meal log, targets, activity and weight records to the AI service.</p>
   </form>
   <section class="panel stack compact">
     <div class="row">
       <h2>Meal log</h2>
-      <button id="resetDataButton" type="button" hidden>Reset day</button>
+      <button id="resetDataButton" type="button" hidden>Clear day</button>
     </div>
     <p class="muted small" id="mealEmpty">Your first meal will appear here.</p>
-    <ul id="mealList"></ul>
-    <p class="muted small" id="resetTip" hidden>When you start a new day, tap Reset day to clear this log. It won’t reset automatically.</p>
+    <ul id="mealList" class="entries"></ul>
+    <label id="historyLabel" hidden>Past days<select id="mealHistoryDates"></select></label>
+    <p class="muted small">A new log starts at local midnight. Earlier days stay in this browser.</p>
   </section>
   <section class="panel stack" id="feedbackSection" hidden>
     <h2>Your daily summary</h2>
@@ -87,6 +151,7 @@
     <a class="link small" href="https://forms.gle/UhYorsde4aYVE9mKA" target="_blank" rel="noopener noreferrer">Give feedback on this analysis ↗</a>
   </section>
 </div>
+<script defer src="log.js"></script>
 <script defer src="meals.js"></script>
  </main>
  <footer class="wrap foot"><a class="brand" href="index.html"><img width="37" height="37" src="mark.svg" alt="">BodyBlueprint<b>AI</b></a>

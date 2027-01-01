@@ -23,7 +23,26 @@
 #weight [hidden]{display:none!important}
 #weight .panel>*:first-child,#weight .panel p{margin:0}
 #weight .panel{min-width:0}
-#weight .w-fields{display:grid;grid-template-columns:minmax(0,1fr) 104px;gap:12px}
+#weight {font-size:1rem;overflow-wrap:anywhere}
+#weight h1{font-size:clamp(2rem,5vw,2.75rem)}
+#weight h2{font-size:1.45rem}
+#weight .small{font-size:.9375rem}
+#weight .w-fields,#weight .w-imperial{display:flex;flex-wrap:wrap;align-items:flex-end;margin:-6px}
+#weight .w-fields>label{flex:1 1 7rem;margin:6px}
+#weight .w-imperial{flex:2 1 14.75rem;margin:0}
+#weight .w-imperial label{flex:1 1 6.25rem;margin:6px}
+#weight label,#weight input,#weight select{font-size:1rem}
+#weight input[type=number]{font-variant-numeric:tabular-nums;font-size:1.125rem}
+#weight .btn{white-space:normal;min-width:0}
+#weightForm{grid-template-columns:minmax(0,1fr)}
+#weight #w-meals{background:var(--pale);padding:14px;border-radius:14px;color:var(--ink)}
+#weight #w-meals a{color:var(--blue);display:flex;align-items:center;min-height:44px}
+#weight #w-meals a:after{content:"→";margin-left:8px}
+#weight #w-records li{flex-wrap:wrap}
+#weight #w-records li>div{max-width:100%;min-width:0}
+#weight .w-actions{flex-wrap:wrap;gap:6px}
+#weight .w-actions button{min-width:44px}
+#weight #w-summary,#weight #w-latest{font-variant-numeric:tabular-nums}
 #weight label{display:block;margin:0;min-width:0}
 #weight label>*{display:block;min-width:0;width:100%;margin:6px 0 0}
 #weight summary{cursor:pointer;color:var(--blue);font-weight:650;padding:10px 0}
@@ -31,12 +50,14 @@
 #weightForm{display:grid;gap:12px;scroll-margin-top:90px}
 #weight #w-status{color:var(--blue);font-weight:650}
 #weight #w-status:empty{display:none}
-#weight #w-latest{font-size:clamp(26px,7vw,38px);letter-spacing:-.04em;line-height:1.2}
-#weight #w-latest small{font-weight:500;font-size:.54em}
+#weight #w-latest{font-size:clamp(1.625rem,7vw,2.375rem);letter-spacing:-.04em;line-height:1.2}
+#weight #w-latest{margin-top:12px}
+#weight #w-latest .small{line-height:1.5;letter-spacing:normal}
 #weight #w-chart svg{display:block;width:100%;margin:10px 0}
-#weight .w-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px}
+#weight .w-legend{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#weight .w-legend span{margin-right:8px}
 #weight .w-legend span:before{content:"";display:inline-block;vertical-align:middle;width:17px;margin-right:6px;border-top:3px solid var(--blue)}
-#weight .w-legend span+span:before{border-top:2px dashed #b85416}
+#weight .w-legend span+span:before{border-top:2px dashed var(--iris,#6148b6)}
 #weight #w-summary{margin-top:14px}
 #weight #w-list{list-style:none;margin:0;padding:0}
 #weight #w-list li{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:14px 0;overflow-wrap:anywhere}
@@ -54,15 +75,24 @@
   <form id="weightForm" class="panel">
     <h2 id="w-heading">Log a weigh-in</h2>
     <div class="w-fields">
-      <label>Weight
+      <label id="w-single">Weight
         <input type="number" inputmode="decimal" min="0.01" step="any" id="weightInput" required placeholder="0.0">
       </label>
+      <div class="w-imperial" id="w-imperial" hidden>
+        <label>Stone
+          <input type="number" inputmode="numeric" id="w-stone" min="0" step="1" placeholder="0" required disabled>
+        </label>
+        <label>Pounds
+          <input type="number" inputmode="decimal" id="w-pounds" min="0" step="any" placeholder="0" disabled>
+        </label>
+      </div>
       <label>Unit
-        <select id="unitSelect"><option value="kg">kg</option><option value="lb">lb</option><option value="st">stone</option></select>
+        <select id="unitSelect"><option value="kg">kg</option><option value="lb">lb</option><option value="st">st + lb</option></select>
       </label>
     </div>
+    <p id="w-help" class="muted small" hidden>Use whole stone and any extra pounds, e.g. 12 st 4.5 lb.</p>
     <details id="w-details">
-      <summary id="w-details-title">Today · Add a note or change date</summary>
+      <summary id="w-details-title">Today · Date and note</summary>
       <div class="stack">
         <label>Date<input type="date" id="dateInput" required></label>
         <label>Note (optional)<input type="text" id="notes" placeholder="e.g. Before breakfast"></label>
@@ -71,6 +101,11 @@
     <button type="submit" id="w-submit" class="btn full">Save weight</button>
     <button type="button" id="w-cancel" class="btn secondary full" hidden>Cancel edit</button>
     <p role="status" class="small" id="w-status"></p>
+    <div id="w-meals" hidden>
+      <strong>Ready to track your meals?</strong>
+      <p class="small">Next, describe what you ate to see your calories and protein.</p>
+      <a class="link" href="meals.html">Log a meal</a>
+    </div>
   </form>
   <section class="panel" aria-labelledby="w-trend-title">
     <h2 id="w-trend-title">Your trend</h2>

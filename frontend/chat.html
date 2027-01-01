@@ -22,7 +22,7 @@
   #coach [hidden]{display:none!important}
   #coach,#coach .panel{min-width:0}
   #coach .prompts{display:flex;gap:8px;flex-wrap:wrap}
-  #coach .prompts button{padding:10px 14px;border-radius:25px;background:var(--pale);color:var(--blue);font-size:.85rem;font-weight:650;min-height:44px}
+  #coach .prompts button{padding:10px 14px;border-radius:25px;background:var(--pale);color:var(--iris,var(--blue));font-size:.85rem;font-weight:650;min-height:44px}
   #coach #aiResponse{white-space:pre-wrap;overflow-wrap:anywhere}
   #coach #responseContainer{scroll-margin-top:95px}
   #coach .usage{border-radius:14px;text-align:left;padding:10px 12px;background:var(--pale);display:flex;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
@@ -32,26 +32,28 @@
 </style>
 <div id="coach" class="stack">
   <header class="pagehead">
-    <div class="eyebrow">AI trainer</div>
+    <div class="eyebrow">AI coach</div>
     <h1>Ask AL</h1>
-    <p>Get ideas for meals, training and recovery that fit your day.</p>
+    <p>Bring a goal, a busy day or just the ingredients in your fridge.</p>
   </header>
   <form class="panel stack" id="coachForm">
     <label for="userQuestion">What would you like help with?</label>
     <textarea id="userQuestion" rows="4" placeholder="I have 30 minutes and a pair of dumbbells. Can you suggest a full-body workout?" required aria-describedby="questionTip"></textarea>
+    <p class="muted small">Pick a starting point and make it yours.</p>
     <div class="prompts" aria-label="Example questions">
-      <button type="button" data-prompt="Can you suggest three high-protein lunches I can pack for work without a microwave?">Lunch ideas</button>
-      <button type="button" data-prompt="I want to maintain muscle while losing fat. What could a three-day gym routine look like?">Gym routine</button>
-      <button type="button" data-prompt="My weight varies from day to day. How do I tell whether my overall trend is changing?">Weight trend</button>
+      <button type="button" data-prompt="I have eggs, spinach and wraps. Can you suggest a quick, protein-rich lunch to take to work?">Pack a lunch</button>
+      <button type="button" data-prompt="I want to maintain muscle while losing fat. What could a three-day gym routine look like?">Plan my week</button>
+      <button type="button" data-prompt="My weight varies from day to day. How do I tell whether my overall trend is changing?">Read my trend</button>
     </div>
     <p class="muted small" id="questionTip">Each question starts fresh. Include your goal and any limits on your time or equipment.</p>
-    <button type="submit" class="btn full" id="askButton">Ask AL</button>
     <div class="usage small">
       <span class="muted" id="coachCost"></span>
       <a class="link" id="coachAccess" href="unlock.html">Unlock full access</a>
     </div>
+    <p class="muted small">Only your question goes to the AI service. Leave out personal details.</p>
+    <button type="submit" class="btn full" id="askButton">Ask AL</button>
     <p id="coachStatus" class="small" role="status" hidden></p>
-    <p class="muted small">Only your question goes to the AI service. Your saved logs stay in this browser when you ask AL. Leave out personal details.</p>
+    <a class="link small" id="coachManual" href="meals.html#manual" hidden>Log a meal manually for free</a>
   </form>
   <section class="panel stack" id="responseContainer" tabindex="-1" hidden>
     <div class="row">

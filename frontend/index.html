@@ -50,28 +50,33 @@
    <nav class="links" aria-label="Website"><a href="index.html#how">How it works</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQs</a></nav>
    <div class="actions"><a class="btn" href="today.html">Open app <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
    <button type="button" id="menuButton" aria-label="Open menu" aria-controls="menu" aria-expanded="false"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button></div>
-   <nav id="menu" aria-label="Menu" hidden><a href="index.html#how">How it works</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQs</a><a href="unlock.html">Activate a code</a><a href="today.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 9 12 2l9 7v12h-6v-8H9v8H3Z"/></svg>Today</a><a href="weight.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>Weight</a><a href="meals.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v5a4 4 0 0 0 8 0V3M7 3v18m13 0V3c-3 0-5 6-5 11h5"/></svg>Meals</a><a href="chat.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 18l-2 4 6-2h7a6 6 0 0 0 6-6V9a6 6 0 0 0-6-6H8a6 6 0 0 0-6 6v4q0 3 3 5ZM7 10h10M7 14h6"/></svg>Coach</a><a href="bmr.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12h.01"/></svg>Plan</a></nav>
+   <nav id="menu" aria-label="Menu" hidden><a href="index.html#how">How it works</a><a href="index.html#pricing">Pricing</a><a href="index.html#faq">FAQs</a><a href="unlock.html#activate">Activate a code</a><a href="today.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 9 12 2l9 7v12h-6v-8H9v8H3Z"/></svg>Today</a><a href="weight.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg>Weight</a><a href="meals.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v5a4 4 0 0 0 8 0V3M7 3v18m13 0V3c-3 0-5 6-5 11h5"/></svg>Meals</a><a href="chat.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 18l-2 4 6-2h7a6 6 0 0 0 6-6V9a6 6 0 0 0-6-6H8a6 6 0 0 0-6 6v4q0 3 3 5ZM7 10h10M7 14h6"/></svg>Coach</a><a href="bmr.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12h.01"/></svg>Plan</a></nav>
  </div></header>
  <main>
 <section class="wrap hero">
  <div class="lead">
   <div class="eyebrow"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg> AI nutrition &amp; weight tracker</div>
   <h1>Know what’s<br><em>working.</em></h1>
-  <p>Get a daily calorie target, log meals in your own words and see if your weight is moving towards your goal.</p>
-  <a data-start class="btn big" href="bmr.html"><span>Get my free calorie target</span> <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  <p>Set calorie and protein targets, log meals and see how your weight is trending.</p>
+  <div class="heroGoals" role="group" aria-label="What’s your goal?">
+    <button data-goal="cut" aria-pressed="false">Lose weight</button>
+    <button data-goal="maintain" aria-pressed="false">Maintain</button>
+    <button data-goal="bulk" aria-pressed="false">Gain weight</button>
+  </div>
+  <a data-start class="btn big" href="bmr.html"><span>Get my free plan</span> <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   <div class="trust"><span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> No sign-up</span><span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> No card needed</span></div>
  </div>
  <div class="scene">
-  <img class="runner" width="1254" height="1254" src="coast.webp" fetchpriority="high" alt="A runner in a blue vest on a sunny coastal route">
+  <img class="runner" width="1254" height="1254" src="coast.webp" fetchpriority="high" alt="Three friends walking together on the coast after training">
   <div class="sample">
    <div class="row"><strong>Weight trend</strong><small>Example</small></div>
-   <div class="metric">−0.4 <span>kg / week</span></div>
-   <svg viewBox="0 0 220 60" role="img" aria-label="Example of fluctuating daily weights with a downward trend">
-    <defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#5a97ff" stop-opacity=".34"/><stop offset="1" stop-color="#5a97ff" stop-opacity=".02"/></linearGradient></defs>
-    <path d="M2 11L18 6 34 19 50 15 66 27 82 21 98 33 114 29 130 41 146 34 162 42 178 39 194 51 210 46V60H2Z" fill="url(#wash)"/>
-    <path d="M2 11L18 6 34 19 50 15 66 27 82 21 98 33 114 29 130 41 146 34 162 42 178 39 194 51 210 46" fill="none" stroke="#144fff" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
-    <path d="M2 7 210 52" stroke="#0b2768" stroke-width="1.2" stroke-dasharray="4 4"/>
-    <circle cx="210" cy="46" r="8" fill="#144fff" opacity=".17"/><circle cx="210" cy="46" r="4.5" fill="#144fff" stroke="white" stroke-width="1.5"/>
+   <div class="metric">Steady <span></span></div>
+   <svg viewBox="0 0 220 60" role="img" aria-label="Example of fluctuating daily weights with a steady trend">
+    <defs><linearGradient id="wash" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#38bca1" stop-opacity=".34"/><stop offset="1" stop-color="#38bca1" stop-opacity=".02"/></linearGradient></defs>
+    <path d="M2 30L18 16 34 26 50 15 66 33 82 22 98 34 114 27 130 42 146 29 162 24 178 34 194 36 210 30V60H2Z" fill="url(#wash)"/>
+    <path d="M2 30L18 16 34 26 50 15 66 33 82 22 98 34 114 27 130 42 146 29 162 24 178 34 194 36 210 30" fill="none" stroke="#00765e" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M2 28 210 28" stroke="#6741c9" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <circle cx="210" cy="30" r="8" fill="#00765e" opacity=".17"/><circle cx="210" cy="30" r="4.5" fill="#00765e" stroke="white" stroke-width="1.5"/>
    </svg>
    <div class="row axis"><span>Day 1</span><span>Day 14</span></div>
   </div>
@@ -94,9 +99,9 @@
     <div data-view="plan">
      <h3>Choose your goal</h3>
      <p>Pick a direction and see how a daily target might change for someone who maintains their weight at 2,400 kcal.</p>
-     <div class="goals"><button data-kcal="2150" aria-pressed="true">Lose</button><button data-kcal="2400" aria-pressed="false">Maintain</button><button data-kcal="2650" aria-pressed="false">Gain</button></div>
-     <strong class="demoNumber"><span id="target">2,150</span> <small>kcal / day</small></strong>
-     <p id="difference">250 kcal below estimated maintenance.</p>
+     <div class="goals"><button data-goal="cut" aria-pressed="false">Lose</button><button data-goal="maintain" aria-pressed="true">Maintain</button><button data-goal="bulk" aria-pressed="false">Gain</button></div>
+     <strong class="demoNumber"><span id="target">2,400</span> <small>kcal / day</small></strong>
+     <p id="difference">At estimated maintenance.</p>
     </div>
     <div data-view="meal" hidden>
      <h3>What did you eat?</h3>
@@ -106,24 +111,24 @@
      <p>Estimates vary by portion size and brand.</p>
     </div>
     <div data-view="trend" hidden>
-     <h3>Up today, down overall</h3>
+     <h3>Holding steady</h3>
      <p>Weigh yourself under similar conditions each morning. The line through your entries shows the overall direction.</p>
      <div class="bubble">Yesterday 78.1 kg &nbsp;→&nbsp; Today 78.3 kg</div>
-     <strong class="demoNumber">−0.4 <small>kg / week</small></strong>
-     <p>In this example, the two-week trend is still falling despite today’s small rise.</p>
+     <strong class="demoNumber">0.0 <small>kg / week</small></strong>
+     <p>The two-week trend is steady despite today’s small rise.</p>
     </div>
-    <a data-start class="link" href="bmr.html"><span>Get my free calorie target</span> →</a>
+    <a data-start class="link" href="bmr.html"><span>Get my free plan</span> →</a>
   </div>
  </div>
 </section>
 <section class="wrap section pricing" id="pricing">
  <div class="eyebrow">Pricing</div>
  <h2>Start free. Keep your tracker.</h2>
- <p>Your calorie plan and weight chart stay free, even when your AI uses run out.</p>
+ <p>Your plan, weight chart and manual meal log stay free when you’ve used all 50 AI requests.</p>
  <div class="offers">
   <article class="panel stack">
    <h3>Free tracker</h3><strong>£0</strong>
-   <ul><li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> Personal calorie target</li><li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> Weight history and trend line</li><li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> 50 AI uses across meals and coaching</li></ul>
+   <ul><li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> Calorie and protein targets</li><li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> Meal history and weight trends</li><li><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg> 50 AI uses across meals and coaching</li></ul>
    <a class="btn secondary" data-start href="bmr.html"><span>Start free</span> <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   </article>
   <article class="panel stack dark">
@@ -133,22 +138,23 @@
    <a class="btn" href="today.html" data-paid hidden>Full access active <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   </article>
  </div>
- <p class="small" data-free>Available by email enquiry. Already have a code? <a href="unlock.html#activate">Activate it here</a>.</p>
+ <p class="small" data-free>Your order confirmation includes your code as soon as payment is processed. Already have a code? <a href="unlock.html#activate">Activate it here</a>.</p>
 </section>
 <section class="tint section" id="faq">
  <div class="wrap questions">
   <div><div class="eyebrow">FAQs</div><h2>Getting started</h2></div>
   <div>
-   <details><summary>What do I do on my first day?</summary><p><a href="bmr.html">Choose your goal</a> and enter your details to estimate your calories. Save the target, log your weight and describe your first meal. Return to <a href="today.html">Today</a> to see your next step.</p></details>
-   <details><summary>How do I start a new day?</summary><p>Open Meals and use Reset day to clear the previous day’s food and summary. Save anything you want to keep first. Weight records stay on your chart.</p></details>
-   <details><summary>What uses my free AI allowance?</summary><p>Each meal analysis or coach question you submit uses one of your 50 requests, including failed requests. Your allowance is shared across both tools and does not refresh daily. The calculator and weigh-ins use none.</p></details>
-   <details><summary>Where does my information go?</summary><p>Your plan and logs are saved in this browser. Clearing site data can erase them. Meal analysis sends meal details, goals and weight records to the app’s server for AI processing. The coach receives the question you type. Leave out identifying details. <a href="privacy.html">Read the privacy policy</a>.</p></details>
+   <details><summary>What do I do on my first day?</summary><p><a href="bmr.html">Choose your goal</a> and enter your details to estimate your calories. Save your targets and choose whether to log your starting weight. Add your first meal manually or describe it to the AI. Return to <a href="today.html">Today</a> to see your next step.</p></details>
+   <details><summary>How do I start a new day?</summary><p>At midnight your local meal log starts a new day automatically. Open Meals to view earlier days and correct entries. If you have older meals without dates, you can assign them to the right day.</p></details>
+   <details><summary>How do I activate lifetime access?</summary><p>After payment, check your order confirmation for your unlock code. <a href="unlock.html#activate">Enter the code</a> in the browser where you use the tracker. Keep the email so you can reactivate on a new phone. Your code restores AI access. Your saved logs stay on the original browser.</p></details>
+   <details><summary>What uses my free AI allowance?</summary><p>Each meal analysis or coach question you submit uses one of your 50 requests, including failed requests. Your allowance is shared across both tools and does not refresh daily. Calculating a plan, logging weight and entering meals manually use none.</p></details>
+   <details><summary>Where does my information go?</summary><p>Your plan and logs are saved in this browser. Clearing site data can erase them. Meal analysis sends the selected day’s meals, your targets, activity level and dated weights to the app’s server for AI processing. The coach receives the question you type. Leave out identifying details. <a href="privacy.html">Read the privacy policy</a>.</p></details>
    <details><summary>Can I add it to my home screen?</summary><p>On iPhone, open this site in Safari and choose Share, then Add to Home Screen. On Android, look for Install app or Add to Home screen in your browser menu. Use the same browser and device for your logs.</p><button class="link" id="install" hidden>Install app</button></details>
    <details><summary>Who is the calculator for?</summary><p>It estimates energy needs for adults aged 18 or older who are not pregnant or breastfeeding. AI estimates can be wrong. Speak with a qualified professional for personalised medical or dietary advice.</p></details>
   </div>
  </div>
 </section>
-<section class="wrap end"><h2>Find your starting point.</h2><a data-start class="btn big" href="bmr.html"><span>Get my free calorie target</span> <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></section>
+<section class="wrap end"><h2>Find your starting point.</h2><a data-start class="btn big" href="bmr.html"><span>Get my free plan</span> <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></section>
 <script src="landing.js"></script>
  </main>
  <footer class="wrap foot"><a class="brand" href="index.html"><img width="37" height="37" src="mark.svg" alt="">BodyBlueprint<b>AI</b></a>

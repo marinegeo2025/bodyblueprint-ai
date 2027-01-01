@@ -8,7 +8,8 @@
   function refresh() {
     const unlocked = BB.unlocked(), left = BB.left();
     el('coachCost').textContent = unlocked ? 'Full access' :
-      left ? '1 AI use · ' + left + ' of 50 left' : 'All 50 free AI uses used';
+      left ? '1 use per attempt · ' + left + ' of 50 left' : 'No free AI uses left';
+    el('coachManual').hidden = unlocked || left > 0;
     el('coachAccess').hidden = unlocked;
     ask.disabled = busy || (!unlocked && !left);
     ask.textContent = busy ? 'Thinking…' : ask.disabled ? 'Free AI uses finished' : 'Ask AL';
@@ -23,6 +24,8 @@
   }
 
   prompts.forEach(button => button.onclick = () => {
+    if (input.value.trim() && !Array.from(prompts).some(item => item.dataset.prompt === input.value.trim()) &&
+        !confirm('Replace your draft with this example?')) return;
     input.value = button.dataset.prompt;
     input.focus();
     status('');

@@ -5,7 +5,7 @@
 .hero h1{font-size:clamp(60px,7.16vw,96px);line-height:.99;letter-spacing:-.077em;margin:22px 0 25px}
 .hero h1 em{color:var(--blue);padding-right:.08em}
 .lead p,.section>p,.guide p{font-size:clamp(18px,1.58vw,21px);max-width:490px;letter-spacing:-.015em}
-.btn.big{padding:18px 25px;border-radius:40px;font-size:18px;gap:20px;min-height:60px;box-shadow:0 6px 20px #124aff21}
+.btn.big{padding:18px 25px;border-radius:40px;font-size:18px;gap:20px;min-height:60px;box-shadow:0 6px 20px #00765e24}
 .btn.big .ico{color:white}
 .lead .btn{margin:32px 0 15px}
 .trust,.trust span{display:flex;align-items:center;gap:17px}
@@ -15,18 +15,18 @@
 .scene{position:relative}
 .runner{width:100%;height:auto;display:block;border-radius:36px}
 .sample{background:#fff;box-shadow:0 18px 42px #102a5524,0 2px 7px #142e5a08;position:absolute;left:-9%;bottom:7%;width:48%;border-radius:22px;padding:4%;color:var(--ink);font-size:15px;line-height:1.25}
-.sample small{background:var(--pale);color:#1943ad;font-size:11px;padding:4px 8px;border-radius:24px;font-weight:700}
+.sample small{background:var(--pale);color:var(--iris);font-size:11px;padding:4px 8px;border-radius:24px;font-weight:700}
 .metric{font-size:36px;font-weight:700;letter-spacing:-.05em;margin:5px 0 2px}
 .metric span,.axis{font-size:14px;letter-spacing:0;font-weight:400;color:var(--muted)}
 .axis{margin-top:5px;font-size:11px}
 .sample svg{width:100%}
 .section{padding-top:86px;padding-bottom:86px}
-.tint{background:#f2f6ff}
+.tint{background:#eef6f2}
 .landing h2{font-size:clamp(36px,4vw,54px);letter-spacing:-.06em;margin:14px 0 16px}
 .guide,.questions{display:grid;align-items:center;grid-template-columns:1fr 1fr;gap:9%}
 .steps{margin-top:30px}
-.steps button{padding:11px 4px 11px 0;width:100%;display:flex;gap:14px;align-items:center;color:var(--muted);border-top:1px solid #d3dded;font-size:19px;letter-spacing:-.025em}
-.steps span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e1e9f9;font-size:15px}
+.steps button{padding:11px 4px 11px 0;width:100%;display:flex;gap:14px;align-items:center;color:var(--muted);border-top:1px solid #d4e1dc;font-size:19px;letter-spacing:-.025em}
+.steps span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#dbeae4;font-size:15px}
 .steps button[aria-pressed=true],.steps button:hover{color:var(--blue)}
 .steps button[aria-pressed=true] span{background:var(--blue);color:white}
 .steps .ico{margin-left:auto;opacity:0}
@@ -36,7 +36,7 @@
 .demo h3{font-size:30px;margin:20px 0 10px;letter-spacing:-.04em}
 .demo p{font-size:17px}
 .goals,.bubble{margin:22px 0 14px;border-radius:13px;padding:5px;background:var(--pale);display:flex}
-.goals button{flex:1;padding:10px 0;border-radius:10px;color:#425678}
+.goals button{flex:1;padding:10px 0;border-radius:10px;color:#465953}
 .goals button[aria-pressed=true]{background:var(--blue);color:white}
 .bubble{padding:16px}
 .demoNumber{font-size:38px;letter-spacing:-.06em;line-height:1.4}
@@ -60,7 +60,7 @@
 summary::-webkit-details-marker{display:none}
 .questions summary:after{content:'+';color:var(--blue);font-size:26px;font-weight:400}
 .questions details[open] summary:after{content:'−'}
-.questions details{border-bottom:1px solid #d1dced}
+.questions details{border-bottom:1px solid #ceded6}
 .questions p{padding-bottom:20px}
 .end{display:flex;justify-content:space-between;align-items:center;padding:66px 0;gap:16px}
 @media(max-width:1050px){
@@ -108,3 +108,31 @@ summary::-webkit-details-marker{display:none}
  .end{text-align:center;gap:8px}
 }
 @media(max-width:360px){.sample{width:62%}.lead p{font-size:16px}.hero{padding-top:24px}.btn.big{gap:10px;padding:14px}.offers article{padding:18px}}
+
+body.landing{background:#fbfcf8}
+.hero h1 em{color:var(--jade)}
+.lead .eyebrow,.lead .eyebrow .ico,.demo .eyebrow,.guide .eyebrow{color:var(--iris)}
+.heroGoals{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:24px;max-width:455px}
+.heroGoals button{min-height:50px;font-size:1rem;color:#233e38;padding:9px 3px;border-radius:14px;border:1px solid #bfcec8;background:white}
+.heroGoals button:hover,.heroGoals button[aria-pressed=true]{background:var(--lilac);border-color:var(--iris);color:#5236a2}
+.lead .btn{margin-top:12px;width:100%;max-width:455px}
+.lead .trust{justify-content:center;max-width:455px;font-size:.93rem}
+.demo .goals button[aria-pressed=true],.steps button[aria-pressed=true] span{background:var(--iris)}
+.steps button[aria-pressed=true],.steps button:hover{color:var(--iris)}
+.sample small{background:var(--lilac)}
+.sample .metric{font-size:clamp(24px,2.4vw,36px)}
+.sample .metric span{font-size:.88rem}
+.offers .dark .btn{background:#7651d5}
+.offers .dark .btn:hover{background:var(--iris)}
+@media(max-width:1050px){.heroGoals button{font-size:15px}.hero{gap:5%}.hero h1{margin:16px 0}}
+@media(max-width:800px){
+ .hero{padding-top:25px;gap:22px}
+ .hero h1{margin:12px 0}
+ .heroGoals,.lead .trust,.lead .btn{max-width:100%}
+ .heroGoals{margin-top:17px}
+ .heroGoals button{font-size:clamp(14px,3.9vw,16px);min-height:46px}
+ .runner{object-position:50% 14%}
+ .hero .sample{bottom:-20px}
+ .lead .trust{font-size:.88rem}
+}
+@media(max-width:370px){.heroGoals{gap:5px}.heroGoals button{font-size:13px}.sample small{font-size:11px}.lead .trust{font-size:13px}}

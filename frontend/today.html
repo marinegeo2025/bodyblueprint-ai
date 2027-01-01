@@ -19,11 +19,11 @@
  </div></header>
  <main>
 <style>
-.focus{background:#103fd3;color:white;position:relative;overflow:hidden;padding:28px;border-radius:24px;display:grid;gap:14px;isolation:isolate}
+.focus{background:#006651;color:white;position:relative;overflow:hidden;padding:28px;border-radius:24px;display:grid;gap:14px;isolation:isolate}
 .focus:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(110deg,transparent 40%,black);z-index:-1}
-.focus p{color:#e4efff;max-width:450px}
+.focus p{color:#e7fff6;max-width:450px}
 .focus h2{font-size:clamp(28px,5vw,38px);letter-spacing:-.045em}
-.focus .btn{background:white;color:#113dbd;justify-self:start}
+.focus .btn{background:white;color:#005743;justify-self:start}
 .focus .eyebrow{color:#a0ffe3}
 #kcal{font-size:clamp(38px,8vw,53px);letter-spacing:-.05em}
 #ring{width:96px;transform:rotate(-90deg);flex-shrink:0}
@@ -37,17 +37,25 @@
 .daylist{padding-block:4px}
 .focus label{font-weight:400}
 @media(max-width:430px){.focus{padding:22px}.focus .btn{width:100%}#ring{width:74px}}
+.proteinRow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #ffffff4d;padding:15px 0 6px}
+.proteinRow b{font-size:1.4rem;letter-spacing:-.03em}
+.editGoal{color:white;font-size:.95rem;font-weight:700;text-decoration:underline;text-underline-offset:4px;padding:12px 0}
+#daily .row{flex-wrap:nowrap}
+#daily .btn{width:100%}
+.daylink:nth-child(2)>svg:first-child,.daylink:nth-child(3)>svg:first-child{background:var(--lilac);color:var(--iris)}
+.daylink small{font-size:.94rem}
+@media(max-width:370px){#kcal{font-size:32px}#ring{width:52px}}
 </style>
 <div class="stack">
  <div class="pagehead"><div class="eyebrow" id="todayDate"></div><h1>Today</h1></div>
  <section class="focus" id="welcome">
   <div class="eyebrow"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12h.01"/></svg> First step</div>
   <h2>Find your calorie target</h2>
-  <p>Choose your goal and tell us how active you are. We’ll estimate how much to eat each day.</p>
+  <p>Choose your goal and tell us how active you are. Get daily targets for calories and protein.</p>
   <a class="btn" href="bmr.html">Create my free plan <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
  </section>
  <section class="focus" id="daily" hidden>
-  <div class="eyebrow"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12h.01"/></svg> Daily target</div>
+  <div class="eyebrow"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12h.01"/></svg> Daily targets</div>
   <div class="row">
    <div><h2><span id="kcal"></span> kcal</h2><p id="used"></p></div>
    <svg id="ring" viewBox="0 0 100 100" aria-hidden="true">
@@ -55,18 +63,22 @@
     <circle id="ringFill" cx="50" cy="50" r="44" fill="none" stroke="#94ffdd" pathLength="100" stroke-dasharray="0 100" stroke-width="9" stroke-linecap="round"/>
    </svg>
   </div>
+  <div class="proteinRow"><div><b id="proteinTarget"></b><p id="proteinUsed"></p></div>
+   <a href="bmr.html" class="editGoal">Edit targets</a></div>
   <a href="meals.html" id="next" class="btn"><span>Log a meal</span> <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
  </section>
+ <a hidden id="reviewOlder" class="btn secondary" href="meals.html#olderMeals">Choose a date for your older meals</a>
  <h2>Your daily check-in</h2>
  <div class="panel daylist">
   <a class="daylink" href="weight.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg><span><b>Weight</b><small id="weighLabel">Add your first weigh-in</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   <a class="daylink" href="meals.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v5a4 4 0 0 0 8 0V3M7 3v18m13 0V3c-3 0-5 6-5 11h5"/></svg><span><b>Meals</b><small id="mealLabel">Describe your breakfast</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
   <a class="daylink" href="chat.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M5 18l-2 4 6-2h7a6 6 0 0 0 6-6V9a6 6 0 0 0-6-6H8a6 6 0 0 0-6 6v4q0 3 3 5ZM7 10h10M7 14h6"/></svg><span><b>AI coach</b><small>Ask AL about food or training</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-  <a class="daylink" href="bmr.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12h.01"/></svg><span><b>Calorie plan</b><small id="planLabel">Choose your goal</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+  <a class="daylink" href="bmr.html"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12h.01"/></svg><span><b>My plan</b><small id="planLabel">Choose your goal</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
  </div>
- <p class="small">Log on the same browser each day. Use <a href="meals.html#resetDataButton">Reset day</a> in Meals before starting a fresh food log. Your weigh-ins stay on your chart.</p>
+ <p class="small">Your meal log starts fresh each morning. Find previous days in <a href="meals.html">Meals</a>. Use the same browser to keep your history together.</p>
  <a class="btn secondary" href="unlock.html" data-free>Explore lifetime access · £25 <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 </div>
+<script src="log.js"></script>
 <script src="today.js"></script>
  </main>
  <footer class="wrap foot"><a class="brand" href="index.html"><img width="37" height="37" src="mark.svg" alt="">BodyBlueprint<b>AI</b></a>

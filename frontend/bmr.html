@@ -3,7 +3,7 @@
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
- <title>My calorie plan | BodyBlueprint AI</title>
+ <title>My calorie and protein plan | BodyBlueprint AI</title>
  <meta name="theme-color" content="#ffffff">
  <link rel="icon" href="mark.svg" type="image/svg+xml">
  <link rel="apple-touch-icon" href="icon-small.png">
@@ -25,35 +25,75 @@
 .choice small{display:block;font-size:14px;color:var(--muted);font-weight:400}
 .choice>svg:first-child,.daylink>svg:first-child{width:44px;height:44px;padding:10px;background:var(--pale);border-radius:14px;color:var(--blue)}
 .choice>svg:last-child{margin-left:auto}
-#setup .choice:hover{border-color:var(--blue);background:#f9fbff}
+#setup .choice:hover{border-color:var(--blue);background:var(--pale)}
 #setup .choice:first-child svg:first-child{transform:scaleY(-1)}
 #setup .choices{gap:10px}
 #setup .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .bar i{height:5px;border-radius:20px;background:var(--line)}
 .bar i.on{background:var(--blue)}
-#setup .back{min-height:44px;color:#1747c8;font-size:14px}
+#setup .back{min-height:44px;color:var(--blue);font-size:14px}
 #setup .back:before{content:"← "}
 #setup .pagehead{padding:0}
-#setup .number{font-size:44px;line-height:1.05;letter-spacing:-.055em}
-#setup .number small{font-size:17px;letter-spacing:0}
+#setup .targets{padding:16px 0;border-block:1px solid var(--line)}
+#setup .targets>div+div{border-left:1px solid var(--line);padding-left:14px}
+#setup .targets p{font-size:14px;font-weight:700;margin-bottom:5px}
+#setup .number{font-size:clamp(26px,8vw,39px);line-height:1.1;letter-spacing:-.05em;display:block;color:var(--blue)}
+#setup .targets>div+div .number{color:var(--iris,var(--ink))}
+#setup .number small{font-size:15px;letter-spacing:0}
 #setup .stat{font-size:22px}
-#setup .note{color:#1345c5;background:var(--pale);border-radius:14px;padding:16px}
-#setup .drawer summary{font-weight:700;padding:6px 0}
-#setup .drawer p{margin-top:12px}
+#setup summary{font-size:15px;font-weight:700;min-height:44px;padding:10px 0;color:var(--blue)}
+#setup .drawer p,#setup details .stack{margin-top:10px}
+#setup .check{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+#setup .check input{width:21px;min-height:21px;margin:0;padding:0;accent-color:var(--blue)}
+#setup .guide{margin:2px 0 0}
+#setup .guide dt{font-weight:700;margin-top:10px}
+#setup .guide dd{margin:0;color:var(--muted)}
+#setup .measure{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:8px;align-items:end}
+#setup .measure input,#setup .measure select{padding-left:9px;padding-right:9px}
+#setup .fields{display:grid;gap:8px;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column}
+#setup .fields input{margin-top:7px}
+#setup .tight{gap:12px}
+#setup #wizard{gap:12px}
+#setup #bmrForm{gap:12px}
+#setup #bmrForm .stack{gap:10px}
+#setup #bmrForm input,#setup #bmrForm select{min-height:46px;padding-top:9px;padding-bottom:9px}
+#setup #bmrForm .pagehead{gap:6px}
+#setup #bmrForm label+div input,#setup #bmrForm label input,#setup #bmrForm label select{margin-top:4px}
+#setup #bmrForm .small{line-height:1.35}
+#setup .bar{margin-bottom:2px}
+#setup .note{padding:12px 14px;background:var(--pale);color:var(--ink);border-radius:12px}
+#setup .link{min-height:44px}
+#setupError:empty{display:none}
+#setup h1:focus{outline:none}
+#setup input,#setup select,#setup button{scroll-margin-bottom:100px}
+@media(max-width:370px){
+ #setup .measure{grid-template-columns:minmax(0,1fr) 96px}
+ #setup .measure input,#setup .measure select{padding-left:5px;padding-right:5px}
+ #setup .measure input::-webkit-inner-spin-button{appearance:none;-webkit-appearance:none}
+ #setup .pair label{display:flex;flex-direction:column;justify-content:space-between;font-size:14px}
+ #setup .fields{gap:5px}
+ #setup .number small{font-size:13px}
+ #setup .btn{padding-left:9px;padding-right:9px;gap:6px}
+}
 </style>
 <div class="stack" id="setup">
  <section class="stack" id="current" hidden>
-  <div class="pagehead"><div class="eyebrow"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12h.01"/></svg> Your plan</div><h1 id="currentHeading">Your daily target</h1></div>
+  <div class="pagehead"><div class="eyebrow"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12h.01"/></svg> Your plan</div><h1 id="currentHeading" tabindex="-1">Your daily targets</h1></div>
   <div class="panel stack">
    <div class="row"><b id="activeGoal"></b><button id="editGoal" class="link">Change goal</button></div>
-   <strong class="number"><span id="savedKcal"></span> <small>kcal / day</small></strong>
+   <div class="pair targets">
+    <div><p>Calories</p><strong class="number"><span id="savedKcal"></span> <small>kcal</small></strong></div>
+    <div><p>Protein</p><strong class="number"><span id="savedProtein"></span> <small>g</small></strong></div>
+   </div>
    <p id="savedTrend"></p>
+   <p id="weightStatus" class="small note" role="status" hidden></p>
    <a href="today.html" class="btn">View my day <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
-   <button type="button" class="btn secondary" id="adjust">Adjust calories</button>
+   <button type="button" class="btn secondary" id="adjust">Edit calories and protein</button>
   </div>
   <div class="panel stack"><h2>How we calculated it</h2>
    <div class="pair"><div><p class="small">Resting needs</p><b class="stat" id="savedBmr"></b></div><div><p class="small">Maintenance</p><b class="stat" id="savedTdee"></b></div></div>
    <p class="small">Estimates in kcal per day. Your maintenance already includes training and daily movement.</p>
+   <p class="small" id="savedProteinHelp"></p>
    <button type="button" class="btn ghost" id="recalculate">Update my details</button>
   </div>
  </section>
@@ -61,44 +101,72 @@
   <div class="row"><div class="eyebrow" id="progress">Step 1 of 3</div><button class="back" id="prev" hidden>Back</button></div>
   <div class="bar" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
   <section id="choose" class="stack">
-   <div class="pagehead"><h1 tabindex="-1">What’s your goal?</h1><p>Choose a direction to get a daily calorie target. You can change it at any time.</p></div>
+   <div class="pagehead"><h1 tabindex="-1">What’s your goal?</h1><p>Choose a direction for your daily calorie and protein targets. You can change it any time.</p></div>
    <div class="stack choices">
-    <button class="choice" data-mode="cut"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg><span><b>Lose weight</b><small>Eat below maintenance</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <button class="choice" data-mode="cut"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg><span><b>Lose weight</b><small>Eat less than you use</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
     <button class="choice" data-mode="maintain"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 1 18 0 9 9 0 1 1-18 0M8 12a4 4 0 1 1 8 0 4 4 0 1 1-8 0M12 12h.01"/></svg><span><b>Maintain weight</b><small>Keep your weight steady</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    <button class="choice" data-mode="bulk"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg><span><b>Gain weight</b><small>Eat above maintenance</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <button class="choice" data-mode="bulk"><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M3 3v18h18M6 15l5-6 4 3 6-8"/></svg><span><b>Gain weight</b><small>Eat more than you use</small></span><svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
    </div>
    <p class="small muted">For adults aged 18+ who are not pregnant or breastfeeding. The calculator provides estimates for general fitness.</p>
    <a class="link" href="today.html">Explore the app first</a>
   </section>
   <form id="bmrForm" class="stack" hidden>
-   <div class="pagehead"><h1 tabindex="-1">Your usual week</h1><p>We’ll estimate the energy you use in a day, including exercise.</p></div>
-   <div class="panel stack">
+   <div class="pagehead"><h1 tabindex="-1" id="detailsTitle">Your details</h1><p class="small">For adults aged 18+ who are not pregnant or breastfeeding.</p></div>
+   <div class="panel stack tight">
     <div class="pair">
      <label>Age (years)<input required type="number" inputmode="numeric" id="age" min="18" max="120" placeholder="Years"></label>
      <label>Sex for formula<select required id="gender"><option value="">Choose</option><option value="female">Female</option><option value="male">Male</option></select></label>
-     <label>Height (cm)<input required type="number" inputmode="decimal" step=".1" min="50" max="300" id="height" placeholder="cm"></label>
-     <label>Weight (kg)<input required type="number" inputmode="decimal" step=".01" min="20" max="700" id="weight" placeholder="kg"></label>
+    </div>
+    <div class="measure">
+     <div><label for="height" id="heightTitle">Height</label><div class="fields">
+      <input required type="number" inputmode="decimal" step="any" id="height" placeholder="cm" aria-label="Height in centimetres">
+      <input type="number" inputmode="decimal" step="any" id="inches" min="0" max="11.999" placeholder="in" aria-label="Additional inches" hidden disabled>
+     </div></div>
+     <select id="heightUnit" aria-label="Height unit"><option value="cm">cm</option><option value="ft">ft + in</option></select>
+    </div>
+    <div class="measure">
+     <div><label for="weight" id="weightTitle">Weight</label><div class="fields">
+      <input required type="number" inputmode="decimal" step="any" id="weight" placeholder="kg" aria-label="Weight in kilograms">
+      <input type="number" inputmode="decimal" step="any" id="pounds" min="0" max="13.999" placeholder="lb" aria-label="Additional pounds" hidden disabled>
+     </div></div>
+     <select id="weightUnit" aria-label="Weight unit"><option value="kg">kg</option><option value="lb">lb</option><option value="st">st + lb</option></select>
     </div>
     <label>Daily activity<select id="activity" required aria-describedby="activityHelp"><option value="">Choose your activity</option><option value="low">Mostly seated</option><option value="moderate">Lightly active</option><option value="high">Active</option><option value="veryHigh">Very active</option></select></label>
-    <p id="activityHelp" class="small">Include your job, walking and training.</p>
-    <button class="btn">Calculate my target <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
-    <p class="small">Calculated in this browser. Your existing plan stays in place until you save.</p>
+    <div>
+     <p id="activityHelp" class="small">Include your job, walking and training.</p>
+     <details><summary>Compare activity levels</summary><dl class="guide small" id="activityGuide"></dl></details>
+    </div>
+    <button class="btn" id="calculate">Calculate my targets <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+    <p class="small">Calculated in this browser. You’ll review your plan before saving.</p>
    </div>
   </form>
   <form class="stack" id="review" hidden>
-   <div class="pagehead"><h1 tabindex="-1">Your daily target</h1><p id="rationale"></p></div>
-   <div class="panel stack">
+   <div class="pagehead"><h1 tabindex="-1">Your daily targets</h1><p id="rationale" class="small"></p></div>
+   <div class="panel stack tight">
     <div class="eyebrow" id="modeTitle"></div>
-    <strong class="number"><span id="previewTarget"></span> <small>kcal / day</small></strong>
-    <p class="note" id="projection" aria-live="polite"></p>
-    <label><span id="deltaTitle"></span><input id="delta" type="number" inputmode="numeric" required step="1" max="1000"></label>
-    <p class="small" id="deltaHelp"></p>
+    <div class="pair targets" aria-live="polite">
+     <div><p>Calories</p><strong class="number"><span id="previewTarget"></span> <small>kcal</small></strong></div>
+     <div><p>Protein</p><strong class="number"><span id="previewProtein"></span> <small>g</small></strong></div>
+    </div>
+    <p class="small" id="projection" aria-live="polite"></p>
+    <p class="small" id="proteinHelp"></p>
+    <details id="adjustments">
+     <summary>Edit calories and protein</summary>
+     <div class="stack tight">
+      <label><span id="deltaTitle"></span><input id="delta" type="number" inputmode="numeric" required step="1" max="1000" aria-describedby="deltaHelp"></label>
+      <p class="small" id="deltaHelp"></p>
+      <label>Daily protein (g)<input id="protein" type="number" inputmode="numeric" required step="1" min="1" aria-describedby="proteinHelp"></label>
+      <button class="link small" id="resetProtein" type="button">Use estimated protein</button>
+     </div>
+    </details>
+    <label class="check" id="weighOption" hidden><input type="checkbox" id="addWeight"><span id="weighText"></span></label>
+    <p class="small" id="weighInfo" hidden></p>
     <button class="btn" id="savePlan">Save my plan <svg aria-hidden="true" class="ico" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg></button>
    </div>
   </form>
   <p class="danger" id="setupError" role="alert"></p>
  </div>
- <details class="drawer panel"><summary>Where do these numbers come from?</summary><p>We use the Mifflin–St Jeor formula to estimate resting energy needs. We multiply that by a factor for your usual day to estimate maintenance calories. The weekly estimate uses about 7,700 kcal per kg. Water shifts, meal estimates and changes in activity can all affect your results.</p><p>The estimate is a starting point. Ask a registered dietitian for help choosing a target if you’re unsure.</p></details>
+ <details class="drawer panel"><summary>How are my targets calculated?</summary><p>We use the Mifflin–St Jeor formula to estimate resting energy needs. We multiply that by an activity factor to estimate the calories you’d need to stay at your current weight. The weekly estimate uses about 7,700 kcal per kg. Water shifts, meal estimates and changes in activity can all affect your results.</p><p>We estimate daily protein from your plan weight. We use 1.2 g per kg for maintenance and 1.6 g per kg for weight loss or gain. If you select Active or Very active, we use 1.7 g per kg for any goal. A custom protein target stays in place until you reset it.</p><p>These estimates are starting points. Ask a registered dietitian for help choosing targets if you’re unsure.</p></details>
 </div>
 <script src="energy.js"></script>
 <script src="plan.js"></script>
